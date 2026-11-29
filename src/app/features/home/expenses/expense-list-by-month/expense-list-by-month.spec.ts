@@ -191,9 +191,10 @@ describe("ExpenseListByMonth", () => {
    * The delete button is not displayed yet, so the method is called directly.
    */
   function deleteExpense(expenseId: number, modalResult: string): MockInstance<MatDialog["open"]> {
-    const openSpy = vi
-      .spyOn(TestBed.inject(MatDialog), "open")
-      .mockReturnValue({ afterClosed: () => of(modalResult) } as MatDialogRef<unknown>);
+    const dialogRef = Object.assign(Object.create(MatDialogRef.prototype), {
+      afterClosed: () => of(modalResult)
+    }) as MatDialogRef<unknown>;
+    const openSpy = vi.spyOn(TestBed.inject(MatDialog), "open").mockReturnValue(dialogRef);
     fixture.componentInstance.openDeleteExpenseModal(expenseId);
     return openSpy;
   }

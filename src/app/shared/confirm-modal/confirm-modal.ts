@@ -6,7 +6,8 @@ import {
   MatDialogActions,
   MatDialogClose,
   MatDialogContent,
-  MatDialogTitle
+  MatDialogTitle,
+  MatDialogConfig
 } from "@angular/material/dialog";
 import { filter, map, Observable } from "rxjs";
 
@@ -34,11 +35,14 @@ export class ConfirmModal {
 /** Opens the confirmation modal. Emits once the user validates the action, completes otherwise. */
 export function confirmWithModal(dialog: MatDialog, data: ConfirmModalData): Observable<void> {
   return dialog
-    .open<ConfirmModal, ConfirmModalData, string>(ConfirmModal, {
-      height: "250px",
-      width: "400px",
-      data
-    })
+    .open<ConfirmModal, ConfirmModalData, string>(
+      ConfirmModal,
+      Object.assign(new MatDialogConfig<ConfirmModalData>(), {
+        height: "250px",
+        width: "400px",
+        data
+      })
+    )
     .afterClosed()
     .pipe(
       filter((result) => result === VALIDATE_RESULT),
