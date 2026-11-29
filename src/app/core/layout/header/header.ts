@@ -3,7 +3,7 @@ import { HttpErrorResponse } from "@angular/common/http";
 import { Component, DestroyRef, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { MatIconButton } from "@angular/material/button";
-import { MatDialog } from "@angular/material/dialog";
+import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
 import { MatDivider } from "@angular/material/divider";
 import { MatIcon } from "@angular/material/icon";
 import { MatMenu, MatMenuItem, MatMenuTrigger } from "@angular/material/menu";
@@ -80,7 +80,10 @@ export class Header {
   }
 
   public openImportConfigModal(): void {
-    this.dialog.open(ImportConfigModal, { width: this.IMPORT_CONFIG_MODAL_WIDTH });
+    this.dialog.open(
+      ImportConfigModal,
+      Object.assign(new MatDialogConfig(), { width: this.IMPORT_CONFIG_MODAL_WIDTH })
+    );
   }
 
   public toggleTheme(isToggleChecked: boolean): void {

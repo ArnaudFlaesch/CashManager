@@ -14,9 +14,10 @@ describe("authGuard", () => {
   });
 
   function runGuard(): ReturnType<typeof authGuard> {
-    return TestBed.runInInjectionContext(() =>
-      authGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot)
-    );
+    const route = Object.create(ActivatedRouteSnapshot.prototype) as ActivatedRouteSnapshot;
+    const state = Object.create(RouterStateSnapshot.prototype) as RouterStateSnapshot;
+
+    return TestBed.runInInjectionContext(() => authGuard(route, state));
   }
 
   it("Should let a user with a valid token access the page", () => {

@@ -35,9 +35,10 @@ describe("LabelList", () => {
 
   /** Answers the confirmation modal with the given result. */
   function mockConfirmModal(result: string | undefined) {
-    return vi
-      .spyOn(TestBed.inject(MatDialog), "open")
-      .mockReturnValue({ afterClosed: () => of(result) } as MatDialogRef<unknown>);
+    const dialogRef = Object.assign(Object.create(MatDialogRef.prototype), {
+      afterClosed: () => of(result)
+    }) as MatDialogRef<unknown>;
+    return vi.spyOn(TestBed.inject(MatDialog), "open").mockReturnValue(dialogRef);
   }
 
   async function clickDeleteButton(): Promise<void> {

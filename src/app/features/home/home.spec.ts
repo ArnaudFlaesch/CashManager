@@ -122,9 +122,10 @@ describe("Home", () => {
   });
 
   it("Should remove a deleted label from the list", async () => {
-    vi.spyOn(TestBed.inject(MatDialog), "open").mockReturnValue({
+    const dialogRef = Object.assign(Object.create(MatDialogRef.prototype), {
       afterClosed: () => of("validate")
-    } as MatDialogRef<unknown>);
+    }) as MatDialogRef<unknown>;
+    vi.spyOn(TestBed.inject(MatDialog), "open").mockReturnValue(dialogRef);
 
     getElement(fixture, ".delete-label-button", HTMLButtonElement).click();
     httpTestingController.expectOne({ method: "DELETE", url: `${labelUrl}/1` }).flush(null);

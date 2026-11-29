@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
-import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatSnackBar, MatSnackBarConfig } from "@angular/material/snack-bar";
 import { Router } from "@angular/router";
 import { catchError, of, OperatorFunction } from "rxjs";
 
@@ -51,6 +51,10 @@ export class HttpErrorHandler {
 
   private displayErrorMessage(errorMessage: string, messageToDisplay: string): void {
     console.error(errorMessage);
-    this.snackbar.open(messageToDisplay, undefined, { duration: this.SNACKBAR_DURATION });
+    this.snackbar.open(
+      messageToDisplay,
+      undefined,
+      Object.assign(new MatSnackBarConfig(), { duration: this.SNACKBAR_DURATION })
+    );
   }
 }
