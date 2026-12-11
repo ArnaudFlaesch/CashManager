@@ -52,9 +52,9 @@
     "@vitest/eslint-plugin": "1.6.28",
     "angular-eslint": "22.8.0",
     "cypress": "16.5.1",
-    "eslint": "10.15.0",
-    "eslint-config-prettier": "10.1.8",
-    "eslint-plugin-cypress": "7.0.5",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-cypress": "7.2.1",
     "globals": "17.15.0",
     "jsdom": "31.2.0",
     "mochawesome": "8.1.1",
@@ -63,7 +63,7 @@
     "stylelint": "18.2.0",
     "stylelint-config-standard-scss": "18.0.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.72.2",
+    "typescript-eslint": "8.75.0",
     "vitest": "5.1.2"
   }
 }
