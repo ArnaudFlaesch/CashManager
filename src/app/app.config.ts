@@ -4,7 +4,7 @@ import { provideDateFnsAdapter } from "@angular/material-date-fns-adapter";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogConfig } from "@angular/material/dialog";
 import { provideRouter } from "@angular/router";
-import { provideServiceWorker } from "@angular/service-worker";
+import { provideServiceWorker, SwRegistrationOptions } from "@angular/service-worker";
 import { fr } from "date-fns/locale/fr";
 import { provideCharts, withDefaultRegisterables } from "ng2-charts";
 
@@ -13,10 +13,12 @@ import { routes } from "./app.routes";
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideServiceWorker("ngsw-worker.js", {
-      enabled: !isDevMode(),
-      registrationStrategy: "registerWhenStable:30000"
-    }),
+    provideServiceWorker("ngsw-worker.js"),
+    // Overrides the default options registered by provideServiceWorker
+    {
+      provide: SwRegistrationOptions,
+      useValue: { enabled: !isDevMode(), registrationStrategy: "registerWhenStable:30000" }
+    },
     { provide: MAT_DATE_LOCALE, useValue: fr },
     // Dialogs never overflow small screens
     {

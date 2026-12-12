@@ -1,5 +1,5 @@
 import { TestBed } from "@angular/core/testing";
-import { ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from "@angular/router";
+import { Router, UrlTree } from "@angular/router";
 
 import { Auth } from "./auth";
 import { authGuard } from "./auth-guard";
@@ -14,9 +14,8 @@ describe("authGuard", () => {
   });
 
   function runGuard(): ReturnType<typeof authGuard> {
-    return TestBed.runInInjectionContext(() =>
-      authGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot)
-    );
+    const { snapshot } = TestBed.inject(Router).routerState;
+    return TestBed.runInInjectionContext(() => authGuard(snapshot.root, snapshot));
   }
 
   it("Should let a user with a valid token access the page", () => {
