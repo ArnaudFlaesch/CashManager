@@ -236,9 +236,9 @@ describe("ExpenseListByMonth", () => {
    * The delete button is not displayed yet, so the output of the view is emitted directly.
    */
   function deleteExpense(expenseId: number, modalResult: string): MockInstance<MatDialog["open"]> {
-    const openSpy = vi
-      .spyOn(TestBed.inject(MatDialog), "open")
-      .mockReturnValue({ afterClosed: () => of(modalResult) } as MatDialogRef<unknown>);
+    const dialogRef = Object.create(MatDialogRef.prototype) as MatDialogRef<unknown>;
+    vi.spyOn(dialogRef, "afterClosed").mockReturnValue(of(modalResult));
+    const openSpy = vi.spyOn(TestBed.inject(MatDialog), "open").mockReturnValue(dialogRef);
     fixture.debugElement
       .query(By.directive(ExpenseListByMonthView))
       .injector.get(ExpenseListByMonthView)

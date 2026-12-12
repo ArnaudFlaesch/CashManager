@@ -126,9 +126,9 @@ describe("Home", () => {
 
   /** Clicks on the delete button of the first label, the confirmation modal answers the result. */
   function deleteFirstLabel(modalResult: string | undefined): MockInstance<MatDialog["open"]> {
-    const openSpy = vi.spyOn(TestBed.inject(MatDialog), "open").mockReturnValue({
-      afterClosed: () => of(modalResult)
-    } as MatDialogRef<unknown>);
+    const dialogRef = Object.create(MatDialogRef.prototype) as MatDialogRef<unknown>;
+    vi.spyOn(dialogRef, "afterClosed").mockReturnValue(of(modalResult));
+    const openSpy = vi.spyOn(TestBed.inject(MatDialog), "open").mockReturnValue(dialogRef);
     getElement(fixture, ".delete-label-button", HTMLButtonElement).click();
     return openSpy;
   }
