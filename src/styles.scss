@@ -1,6 +1,7 @@
 @use "sass:map";
 @use "@angular/material" as mat;
 @use "variables" as *;
+@use "theme-colors";
 
 // Global styles of the components: their element and their theme colors
 @use "app/core/layout/header/header-theme";
@@ -17,11 +18,29 @@ html {
   height: 100%;
   color-scheme: light;
 
+  // Same palettes and fonts as the rest of the app (see _variables.scss)
   @include mat.theme(
     (
-      color: mat.$azure-palette,
-      typography: Roboto,
+      color: (
+        primary: theme-colors.$primary-palette,
+        tertiary: theme-colors.$tertiary-palette
+      ),
+      typography: (
+        plain-family: $font-family-body,
+        brand-family: $font-display
+      ),
       density: 0
+    )
+  );
+
+  // Brighter gold than the tone 40 that Material uses for the primary role of the light theme
+  // (still 4.5:1 with white), the same as the accent of the app
+  @include mat.theme-overrides(
+    (
+      primary: light-dark(
+          map.get(theme-colors.$primary-palette, 50),
+          map.get(theme-colors.$primary-palette, 80)
+        )
     )
   );
 }
@@ -43,14 +62,12 @@ body {
 
     @include mat.theme(
       (
-        color: mat.$azure-palette
+        color: (
+          primary: theme-colors.$primary-palette,
+          tertiary: theme-colors.$tertiary-palette
+        )
       )
     );
-
-    // The logo is dark, so it is lightened to stay visible
-    .app-logo {
-      filter: invert(1) brightness(1.4);
-    }
   }
 }
 
@@ -105,28 +122,38 @@ a {
   box-sizing: border-box;
 }
 
-// Raised surface containing a section of a page, with an optional title
+// Raised surface containing a section of a page, with an optional title. Soft and borderless,
+// unlike the bordered widgets of Dash
 .card {
-  padding: $space-m;
+  padding: $space-l * 0.75;
   border-radius: $radius-l;
   box-sizing: border-box;
 
   @include themed {
-    border: 1px solid $color-border;
     background-color: $color-surface;
     box-shadow: $shadow;
   }
 }
 
+// Title with its icon in a round badge
 .card-title {
   display: flex;
   align-items: center;
   gap: $space-s;
   margin: 0 0 $space-m;
-  font: $font-title;
+  font-family: $font-display;
+  font-size: 1.125rem;
+  font-weight: 800;
 
   mat-icon {
+    @include icon-size(1.25rem);
+
+    flex: 0 0 auto;
+    padding: $space-s * 0.75;
+    border-radius: $radius-pill;
+
     @include themed {
+      background-color: $color-accent-soft;
       color: $color-accent;
     }
   }

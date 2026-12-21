@@ -85,8 +85,20 @@ describe("TotalExpenseByMonth", () => {
     expect(getResetButton()).not.toBeNull();
     expect(chartData()).toEqual({
       datasets: [
-        { data: [100, 400], label: "Total des dépenses" },
-        { data: [250, 250], label: "Moyenne" }
+        {
+          data: [100, 400],
+          label: "Total des dépenses",
+          borderColor: "#9f6d00",
+          backgroundColor: "#9f6d00"
+        },
+        {
+          data: [250, 250],
+          label: "Moyenne",
+          borderColor: "#959089",
+          backgroundColor: "#959089",
+          borderDash: [6, 4],
+          pointRadius: 0
+        }
       ],
       labels: ["mars 2022", "avril 2022"]
     });

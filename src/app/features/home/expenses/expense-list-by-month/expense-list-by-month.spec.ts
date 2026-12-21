@@ -123,8 +123,9 @@ describe("ExpenseListByMonth", () => {
     ]);
     expect(displayedTotal()).toBe("457,00 €");
     expect(chartDatasets()).toEqual([
-      { label: "Courses", data: [323] },
-      { label: "Restaurant", data: [134] }
+      // Each label keeps the color of its position among the labels
+      { label: "Courses", data: [323], backgroundColor: "#b8860b" },
+      { label: "Restaurant", data: [134], backgroundColor: "#4a7fd0" }
     ]);
 
     clickMonthButton("Mois précédent");

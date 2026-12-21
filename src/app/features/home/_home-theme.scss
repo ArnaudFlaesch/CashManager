@@ -6,13 +6,66 @@ cash-manager-home {
   display: block;
   min-height: 100%;
 
+  // Gold wash at the top of the page, fading into the background. It starts below the header
+  // (sticky and translucent), so that the header looks exactly like the one of Dash
+  background-position: 0 $header-height;
+  background-repeat: no-repeat;
+  background-size: 100% 24rem;
+
+  @include themed {
+    background-image: linear-gradient($color-wash, $color-background);
+  }
+
+  // The tabs are a segmented control of pills, instead of the underlined tabs of Material
   #home-tabs {
+    @include mat.tabs-overrides(
+      (
+        active-indicator-height: 0,
+        divider-height: 0,
+        container-height: 2.5rem,
+        label-text-font: $font-display,
+        label-text-weight: 700
+      )
+    );
+
+    .mat-mdc-tab-header {
+      align-self: flex-start;
+      max-width: 100%;
+      padding: $space-xs;
+      border-radius: $radius-pill;
+      box-sizing: border-box;
+    }
+
+    .mat-mdc-tab-labels {
+      gap: $space-xs;
+    }
+
+    .mat-mdc-tab {
+      overflow: hidden;
+      border-radius: $radius-pill;
+
+      @include transition(background-color 0.15s ease);
+    }
+
     @include themed {
       @include mat.tabs-overrides(
         (
-          divider-color: $color-border
+          active-label-text-color: $color-surface,
+          active-focus-label-text-color: $color-surface,
+          active-hover-label-text-color: $color-surface,
+          inactive-label-text-color: $color-muted-text,
+          inactive-hover-label-text-color: $color-text
         )
       );
+
+      .mat-mdc-tab-header {
+        background-color: $color-surface;
+        box-shadow: $shadow;
+      }
+
+      .mat-mdc-tab[aria-selected="true"] {
+        background-color: $color-accent;
+      }
     }
   }
 }

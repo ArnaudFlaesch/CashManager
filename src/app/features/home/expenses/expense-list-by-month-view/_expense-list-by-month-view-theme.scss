@@ -9,13 +9,15 @@ cash-manager-expense-list-by-month-view {
 }
 
 cash-manager-expense-list-by-month-view {
+  // Total of the month displayed like the balance of a bank card
+  #month-total {
+    color: $color-on-brand;
+  }
+
   @include themed {
     #month-total {
-      background-color: $color-accent-soft;
-
-      &-value {
-        color: $color-accent;
-      }
+      background: $brand-gradient;
+      box-shadow: $shadow;
     }
 
     .expense-row:not(:last-child) {
