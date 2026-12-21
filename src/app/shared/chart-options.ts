@@ -1,22 +1,22 @@
 import { ChartConfiguration } from "chart.js";
 
 /**
- * Colors of the series that each stand for an entity (e.g. a label), in a fixed order with the sage
- * green of CashManager first, its other hues toned down to match it. Checked for the color vision
+ * Colors of the series that each stand for an entity (e.g. a label), in a fixed order with the gold
+ * of CashManager first, its other hues toned down to match it. Checked for the color vision
  * deficiencies on the light and dark surfaces. The series after the last color share a neutral
  * one: the colors are never cycled.
  */
 const SERIES_COLORS = {
-  light: ["#3d8b5f", "#4a7fd0", "#d0703f", "#8a5cc7", "#c99a1e", "#d46f93"],
-  dark: ["#4b9a6d", "#5a8ee0", "#d77a48", "#9a70dc", "#b98d18", "#d77699"]
+  light: ["#b8860b", "#4a7fd0", "#3d8b5f", "#d872a0", "#8a5cc7", "#d0703f"],
+  dark: ["#c2941c", "#5a8ee0", "#40905f", "#d77699", "#9a70dc", "#d77a48"]
 };
 // Tones of the palettes of the theme (see _theme-colors.scss): neutral variant 60 and 50, primary
-// 40 and 80, neutral variant 80 and 30 for the grid
-const OTHER_SERIES_COLOR = { light: "#8b928c", dark: "#727973" };
+// 50 and 80, neutral variant 80 and 30 for the grid
+const OTHER_SERIES_COLOR = { light: "#959089", dark: "#7a7770" };
 /** Accent color of the theme, for the main series of a chart. */
-const ACCENT_COLOR = { light: "#436652", dark: "#a9cfb7" };
-const TEXT_COLOR = { light: "#727973", dark: "#8b928c" };
-const GRID_COLOR = { light: "rgb(193 200 193 / 50%)", dark: "rgb(65 72 67 / 60%)" };
+const ACCENT_COLOR = { light: "#9f6d00", dark: "#fabc53" };
+const TEXT_COLOR = { light: "#7a7770", dark: "#959089" };
+const GRID_COLOR = { light: "rgb(203 198 190 / 50%)", dark: "rgb(73 70 64 / 60%)" };
 
 /** Color of the series of the entity at this position, the same in every chart. */
 export function getSeriesColor(index: number, isDarkMode: boolean): string {

@@ -32,6 +32,17 @@ html {
       density: 0
     )
   );
+
+  // Brighter gold than the tone 40 that Material uses for the primary role of the light theme
+  // (still 4.5:1 with white), the same as the accent of the app
+  @include mat.theme-overrides(
+    (
+      primary: light-dark(
+          map.get(theme-colors.$primary-palette, 50),
+          map.get(theme-colors.$primary-palette, 80)
+        )
+    )
+  );
 }
 
 // The dark-mode class is on the body itself, so its colors are not set with the `themed` mixin

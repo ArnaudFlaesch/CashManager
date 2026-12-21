@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#436652"/>
+  <rect width="512" height="512" rx="112" fill="#9f6d00"/>
   <g transform="translate(256 256) scale(0.92) translate(-241 -256)">
-    <g fill="#fff"><circle cx="236" cy="104" r="34"/><ellipse cx="236" cy="284" rx="152" ry="116"/><path d="M296 186 326 142q8-10 16 0l22 62z" stroke="#fff" stroke-width="20" stroke-linejoin="round"/><rect x="364" y="248" width="60" height="70" rx="22"/><rect x="146" y="350" width="50" height="78" rx="16"/><rect x="270" y="350" width="50" height="78" rx="16"/></g><path d="M88 270q-34-6-30-34t34-16" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><g fill="#436652"><rect x="196" y="178" width="84" height="18" rx="9"/><circle cx="346" cy="250" r="11"/><circle cx="388" cy="283" r="7"/><circle cx="406" cy="283" r="7"/></g>
+    <g fill="#fff"><circle cx="236" cy="104" r="34"/><ellipse cx="236" cy="284" rx="152" ry="116"/><path d="M296 186 326 142q8-10 16 0l22 62z" stroke="#fff" stroke-width="20" stroke-linejoin="round"/><rect x="364" y="248" width="60" height="70" rx="22"/><rect x="146" y="350" width="50" height="78" rx="16"/><rect x="270" y="350" width="50" height="78" rx="16"/></g><path d="M88 270q-34-6-30-34t34-16" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><g fill="#9f6d00"><rect x="196" y="178" width="84" height="18" rx="9"/><circle cx="346" cy="250" r="11"/><circle cx="388" cy="283" r="7"/><circle cx="406" cy="283" r="7"/></g>
   </g>
 </svg>

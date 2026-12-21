@@ -88,14 +88,14 @@ describe("TotalExpenseByMonth", () => {
         {
           data: [100, 400],
           label: "Total des dépenses",
-          borderColor: "#436652",
-          backgroundColor: "#436652"
+          borderColor: "#9f6d00",
+          backgroundColor: "#9f6d00"
         },
         {
           data: [250, 250],
           label: "Moyenne",
-          borderColor: "#8b928c",
-          backgroundColor: "#8b928c",
+          borderColor: "#959089",
+          backgroundColor: "#959089",
           borderDash: [6, 4],
           pointRadius: 0
         }
