@@ -46,11 +46,6 @@ body {
         color: mat.$spring-green-palette
       )
     );
-
-    // The logo is dark, so it is lightened to stay visible
-    .app-logo {
-      filter: invert(1) brightness(1.4);
-    }
   }
 }
 
