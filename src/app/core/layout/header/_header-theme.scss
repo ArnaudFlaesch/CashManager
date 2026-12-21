@@ -13,6 +13,11 @@ cash-manager-header {
   padding: $space-s $space-m;
   backdrop-filter: blur(12px);
 
+  // Same top bar as Dash
+  @media (width <= $breakpoint-sm) {
+    padding: $space-s;
+  }
+
   @include themed {
     border-bottom: 1px solid $color-border;
     background-color: color.change($color-surface, $alpha: 0.85);

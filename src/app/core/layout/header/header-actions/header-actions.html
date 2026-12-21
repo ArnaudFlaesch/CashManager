@@ -1,6 +1,12 @@
 <ng-content />
 
-<button type="button" mat-icon-button [matTooltip]="labels.applications" [matMenuTriggerFor]="appsMenu">
+<button
+  type="button"
+  mat-icon-button
+  [matTooltip]="labels.applications"
+  [attr.aria-label]="labels.applications"
+  [matMenuTriggerFor]="appsMenu"
+>
   <mat-icon>apps</mat-icon>
 </button>
 
@@ -8,6 +14,7 @@
   type="button"
   id="cashmanager-menu"
   [matTooltip]="labels.userMenu"
+  [attr.aria-label]="labels.userMenu"
   mat-icon-button
   [matMenuTriggerFor]="cashManagerMenu"
 >
