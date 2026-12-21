@@ -18,14 +18,17 @@ html {
   height: 100%;
   color-scheme: light;
 
-  // Same palettes as the rest of the app (see _variables.scss)
+  // Same palettes and fonts as the rest of the app (see _variables.scss)
   @include mat.theme(
     (
       color: (
         primary: theme-colors.$primary-palette,
         tertiary: theme-colors.$tertiary-palette
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: $font-family-body,
+        brand-family: $font-display
+      ),
       density: 0
     )
   );

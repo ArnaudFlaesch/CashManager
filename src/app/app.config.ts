@@ -26,7 +26,10 @@ export const appConfig: ApplicationConfig = {
       useValue: Object.assign(new MatDialogConfig(), { maxWidth: "calc(100vw - 2rem)" })
     },
     provideRouter(routes),
-    provideCharts(withDefaultRegisterables()),
+    // Same font as the rest of the app (Nunito Sans, see _variables.scss)
+    provideCharts(withDefaultRegisterables(), {
+      defaults: { font: { family: '"Nunito Sans", sans-serif' } }
+    }),
     provideDateFnsAdapter(),
     provideHttpClient(withInterceptors([authInterceptor])),
     provideBrowserGlobalErrorListeners()
