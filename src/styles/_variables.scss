@@ -30,15 +30,16 @@ $font-title: 500 list.slash(1rem, 1.5rem) Roboto;
 $color-danger: #dc2626;
 $color-warning: #f59e0b;
 
-// Colors of the light and dark themes
+// Colors of the light and dark themes. The layout is shared with Dash, the identity of
+// CashManager comes from its emerald accent and its green-tinted neutrals (Dash is blue).
 $light-theme-colors: (
-  background: #eef1f6,
+  background: #edf3f0,
   surface: #fff,
   text: #1f2937,
   muted-text: #6b7280,
-  border: #e2e6ee,
-  accent: #2563eb,
-  accent-soft: #dbe7ff,
+  border: #dfe8e3,
+  accent: #047857,
+  accent-soft: #d1fae5,
   shadow: (
     0 1px 2px rgb(15 23 42 / 6%),
     0 4px 16px rgb(15 23 42 / 6%)
@@ -49,13 +50,13 @@ $light-theme-colors: (
   )
 );
 $dark-theme-colors: (
-  background: #12141a,
-  surface: #1c1f27,
+  background: #111614,
+  surface: #1a201d,
   text: #e5e7eb,
   muted-text: #9ca3af,
-  border: #2c313c,
-  accent: #60a5fa,
-  accent-soft: #1e3a5f,
+  border: #29322d,
+  accent: #34d399,
+  accent-soft: #14402f,
   shadow: (
     0 1px 2px rgb(0 0 0 / 30%),
     0 4px 16px rgb(0 0 0 / 25%)

@@ -19,7 +19,7 @@ html {
 
   @include mat.theme(
     (
-      color: mat.$azure-palette,
+      color: mat.$spring-green-palette,
       typography: Roboto,
       density: 0
     )
@@ -43,7 +43,7 @@ body {
 
     @include mat.theme(
       (
-        color: mat.$azure-palette
+        color: mat.$spring-green-palette
       )
     );
 
