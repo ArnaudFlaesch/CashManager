@@ -12,10 +12,13 @@ $space-s: 0.5rem;
 $space-m: 1rem;
 $space-l: 2rem;
 
-// Corner radiuses
+// Corner radiuses, rounder than the ones of Dash
 $radius-s: 0.25rem;
-$radius-l: 0.75rem;
+$radius-l: 1.25rem;
 $radius-pill: 999px;
+
+// Height of the sticky header: its vertical padding and a Material icon button
+$header-height: $space-s * 2 + 2.5rem;
 
 // Widths below which the layouts change
 $breakpoint-xs: 480px;
@@ -43,6 +46,7 @@ $palette-neutral-variant: map.get(
 );
 
 // Colors identical in both themes
+$color-on-brand: #fff;
 $color-danger: map.get(theme-colors.$primary-palette, error, 40);
 $color-warning: #c98a12;
 
@@ -56,6 +60,12 @@ $light-theme-colors: (
   border: map.get($palette-neutral-variant, 90),
   accent: map.get($palette-primary, 40),
   accent-soft: map.get($palette-primary, 90),
+  wash: map.get($palette-neutral-variant, 95),
+  brand-gradient: linear-gradient(
+      135deg,
+      map.get($palette-primary, 40),
+      map.get($palette-primary, 30)
+    ),
   shadow: (
     0 1px 2px color.change(map.get($palette-primary, 20), $alpha: 0.06),
     0 8px 24px color.change(map.get($palette-primary, 20), $alpha: 0.08)
@@ -73,6 +83,12 @@ $dark-theme-colors: (
   border: map.get($palette-neutral-variant, 30),
   accent: map.get($palette-primary, 80),
   accent-soft: map.get($palette-primary, 30),
+  wash: map.get($palette-neutral-variant, 20),
+  brand-gradient: linear-gradient(
+      135deg,
+      map.get($palette-primary, 30),
+      map.get($palette-primary, 20)
+    ),
   shadow: (
     0 1px 2px rgb(0 0 0 / 30%),
     0 4px 16px rgb(0 0 0 / 25%)
@@ -91,6 +107,8 @@ $color-muted-text: map.get($light-theme-colors, muted-text);
 $color-border: map.get($light-theme-colors, border);
 $color-accent: map.get($light-theme-colors, accent);
 $color-accent-soft: map.get($light-theme-colors, accent-soft);
+$color-wash: map.get($light-theme-colors, wash);
+$brand-gradient: map.get($light-theme-colors, brand-gradient);
 $shadow: map.get($light-theme-colors, shadow);
 $shadow-hover: map.get($light-theme-colors, shadow-hover);
 
@@ -102,6 +120,8 @@ $shadow-hover: map.get($light-theme-colors, shadow-hover);
   $color-border: map.get($colors, border) !global;
   $color-accent: map.get($colors, accent) !global;
   $color-accent-soft: map.get($colors, accent-soft) !global;
+  $color-wash: map.get($colors, wash) !global;
+  $brand-gradient: map.get($colors, brand-gradient) !global;
   $shadow: map.get($colors, shadow) !global;
   $shadow-hover: map.get($colors, shadow-hover) !global;
 }

@@ -111,28 +111,38 @@ a {
   box-sizing: border-box;
 }
 
-// Raised surface containing a section of a page, with an optional title
+// Raised surface containing a section of a page, with an optional title. Soft and borderless,
+// unlike the bordered widgets of Dash
 .card {
-  padding: $space-m;
+  padding: $space-l * 0.75;
   border-radius: $radius-l;
   box-sizing: border-box;
 
   @include themed {
-    border: 1px solid $color-border;
     background-color: $color-surface;
     box-shadow: $shadow;
   }
 }
 
+// Title with its icon in a round badge
 .card-title {
   display: flex;
   align-items: center;
   gap: $space-s;
   margin: 0 0 $space-m;
-  font: $font-title;
+  font-family: $font-display;
+  font-size: 1.125rem;
+  font-weight: 800;
 
   mat-icon {
+    @include icon-size(1.25rem);
+
+    flex: 0 0 auto;
+    padding: $space-s * 0.75;
+    border-radius: $radius-pill;
+
     @include themed {
+      background-color: $color-accent-soft;
       color: $color-accent;
     }
   }

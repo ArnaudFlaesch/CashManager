@@ -32,19 +32,22 @@
 
 #month-total {
   gap: $space-xs;
-  padding: $space-m;
+  padding: $space-m $space-m * 1.25;
   border-radius: $radius-l;
 
   &-label {
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    opacity: 0.85;
   }
 
   &-value {
-    font-size: 2rem;
-    font-weight: 600;
+    font-family: $font-display;
+    font-size: 2.25rem;
+    font-weight: 800;
     line-height: 1.1;
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -76,7 +79,8 @@
 
   &-amount {
     flex: 0 0 auto;
-    font-weight: 600;
+    font-family: $font-display;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
 }
