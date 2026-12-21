@@ -28,6 +28,37 @@ menu utilisateur.
 Le projet est déployé via Github Pages et accessible à cette
 adresse : <https://arnaudflaesch.github.io/CashManager/>.
 
+## Identité visuelle
+
+CashManager partage sa mise en page avec
+[Dash](https://github.com/ArnaudFlaesch/Dash-Web) : la barre du haut (hauteur,
+logo, nom de l'application, boutons) est identique dans les deux applications.
+Chacune garde toutefois sa propre identité.
+
+- **Couleurs** : une palette Material 3 générée à partir d'un or ambré
+  (`#c8902a`), avec des neutres gris chaud, dans
+  **src/styles/\_theme-colors.scss**. Toutes les couleurs de l'application
+  (fonds, textes, bordures, accent) et celles des composants Material en sont
+  tirées, en thème clair comme en thème sombre (**src/styles/\_variables.scss**).
+  Les couleurs des graphiques sont définies dans
+  **src/app/shared/chart-options.ts** : chaque étiquette garde la même couleur
+  d'un graphique à l'autre, et la série est vérifiée pour les daltonismes.
+- **Polices** : Nunito Sans pour le texte, Nunito pour les titres et les
+  montants.
+- **Style** : des cartes sans bordure aux coins arrondis, des onglets en forme
+  de pilules et le total du mois affiché comme le solde d'une carte bancaire.
+- **Icônes** : une tirelire blanche sur une tuile dorée (`#9f6d00`), pour le
+  logo, le favicon et les icônes de la PWA (**public**).
+
+Pour changer de couleur, il suffit de générer une nouvelle palette :
+
+> ng generate @angular/material:theme-color --primary-color="#c8902a"
+> --neutral-color="#7c7a76" --neutral-variant-color="#7e7a73"
+> --directory=src/styles/
+
+puis d'adapter le fichier généré aux règles de Stylelint (noms des variables
+`$generated-palettes` et `$shared-palettes`, couleurs hexadécimales courtes).
+
 ## Démarrage
 
 - Installation des dépendances
@@ -107,6 +138,20 @@ définies dans le fichier **stylelint.config.mjs**.
 > npm run code:format
 
 Formate l'ensemble du code avec Prettier.
+
+## Intégration continue et déploiement
+
+Le workflow **.github/workflows/ci.yml** exécute le lint, les tests unitaires
+et les tests End-to-End :
+
+- à chaque push sur **main**, puis déploie l'application sur Github Pages ;
+- à chaque commit d'une pull request, sans la déployer ;
+- à la demande, depuis l'onglet **Actions** de Github (bouton **Run
+  workflow**) sur n'importe quelle branche. Si la case **deploy** est cochée,
+  la branche est déployée sur Github Pages une fois les tests passés, à la
+  place de la version en ligne. Avec la CLI Github :
+
+> gh workflow run ci.yml --ref ma-branche -f deploy=true
 
 ### Couverture de code
 
