@@ -147,11 +147,10 @@ et les tests End-to-End :
 - à chaque push sur **main**, puis déploie l'application sur Github Pages ;
 - à chaque commit d'une pull request, sans la déployer ;
 - à la demande, depuis l'onglet **Actions** de Github (bouton **Run
-  workflow**) sur n'importe quelle branche. Si la case **deploy** est cochée,
-  la branche est déployée sur Github Pages une fois les tests passés, à la
-  place de la version en ligne. Avec la CLI Github :
+  workflow**) sur n'importe quelle branche, puis déploie la branche sur Github
+  Pages à la place de la version en ligne. Avec la CLI Github :
 
-> gh workflow run ci.yml --ref ma-branche -f deploy=true
+> gh workflow run ci.yml --ref ma-branche
 
 ### Couverture de code
 
