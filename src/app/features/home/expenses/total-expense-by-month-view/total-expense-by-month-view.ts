@@ -12,7 +12,7 @@ import { fr } from "date-fns/locale/fr";
 import { BaseChartDirective } from "ng2-charts";
 
 import { Label, NO_LABEL_ID_SELECTED } from "@features/home/labels/label";
-import { getChartOptions } from "@shared/chart-options";
+import { getAccentColor, getChartOptions, getNeutralColor } from "@shared/chart-options";
 import { MonthlyExpenseTotal } from "../monthly-expense-total";
 
 @Component({
@@ -68,9 +68,18 @@ export class TotalExpenseByMonthView {
       datasets: [
         {
           label: this.labels.chart.total,
-          data: chartData.map((totalByMonth) => totalByMonth.total)
+          data: chartData.map((totalByMonth) => totalByMonth.total),
+          borderColor: getAccentColor(this.isDarkMode()),
+          backgroundColor: getAccentColor(this.isDarkMode())
         },
-        { label: this.labels.chart.average, data: chartData.map(() => average) }
+        {
+          label: this.labels.chart.average,
+          data: chartData.map(() => average),
+          borderColor: getNeutralColor(this.isDarkMode()),
+          backgroundColor: getNeutralColor(this.isDarkMode()),
+          borderDash: [6, 4],
+          pointRadius: 0
+        }
       ]
     };
   });

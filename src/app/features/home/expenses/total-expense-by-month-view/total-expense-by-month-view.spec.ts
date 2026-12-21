@@ -41,8 +41,20 @@ describe("TotalExpenseByMonthView", () => {
     expect(chartData()).toEqual({
       labels: ["janvier 2022", "février 2022"],
       datasets: [
-        { label: "Total des dépenses", data: [10, 30] },
-        { label: "Moyenne", data: [20, 20] }
+        {
+          label: "Total des dépenses",
+          data: [10, 30],
+          borderColor: "#436652",
+          backgroundColor: "#436652"
+        },
+        {
+          label: "Moyenne",
+          data: [20, 20],
+          borderColor: "#8b928c",
+          backgroundColor: "#8b928c",
+          borderDash: [6, 4],
+          pointRadius: 0
+        }
       ]
     });
   });

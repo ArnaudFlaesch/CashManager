@@ -16,7 +16,7 @@ import { addMonths, startOfMonth, subMonths } from "date-fns";
 import { BaseChartDirective } from "ng2-charts";
 
 import { Label } from "@features/home/labels/label";
-import { getChartOptions } from "@shared/chart-options";
+import { getChartOptions, getSeriesColor } from "@shared/chart-options";
 import { Expense } from "../expense";
 
 @Component({
@@ -72,6 +72,15 @@ export class ExpenseListByMonthView {
         .toFixed(10)
     )
   );
+  /** Position of each label by id, so that a label keeps its color whatever the expenses of the month. */
+  private readonly labelPositions = computed(
+    () =>
+      new Map(
+        this.expenseLabels()
+          .toSorted((labelA, labelB) => labelA.id - labelB.id)
+          .map((label, index) => [label.id, index])
+      )
+  );
   public readonly chartOptions = computed(() => getChartOptions(this.isDarkMode()));
   public readonly expensesByLabelChart = computed<ChartData<"bar">>(() => {
     const totalByLabel = new Map<number, number>();
@@ -84,7 +93,14 @@ export class ExpenseListByMonthView {
         const labelName = this.labelNames().get(labelId);
         return labelName === undefined
           ? { label: "", data: [] }
-          : { label: labelName, data: [total] };
+          : {
+              label: labelName,
+              data: [total],
+              backgroundColor: getSeriesColor(
+                this.labelPositions().get(labelId) ?? -1,
+                this.isDarkMode()
+              )
+            };
       })
     };
   });

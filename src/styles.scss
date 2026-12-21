@@ -1,6 +1,7 @@
 @use "sass:map";
 @use "@angular/material" as mat;
 @use "variables" as *;
+@use "theme-colors";
 
 // Global styles of the components: their element and their theme colors
 @use "app/core/layout/header/header-theme";
@@ -17,9 +18,13 @@ html {
   height: 100%;
   color-scheme: light;
 
+  // Same palettes as the rest of the app (see _variables.scss)
   @include mat.theme(
     (
-      color: mat.$spring-green-palette,
+      color: (
+        primary: theme-colors.$primary-palette,
+        tertiary: theme-colors.$tertiary-palette
+      ),
       typography: Roboto,
       density: 0
     )
@@ -43,7 +48,10 @@ body {
 
     @include mat.theme(
       (
-        color: mat.$spring-green-palette
+        color: (
+          primary: theme-colors.$primary-palette,
+          tertiary: theme-colors.$tertiary-palette
+        )
       )
     );
   }

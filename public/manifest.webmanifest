@@ -2,7 +2,7 @@
   "name": "CashManager",
   "short_name": "CashManager",
   "background_color": "#fafafa",
-  "theme_color": "#047857",
+  "theme_color": "#436652",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
