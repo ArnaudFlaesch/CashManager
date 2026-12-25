@@ -50,7 +50,7 @@
     "@eslint/js": "10.0.1",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/eslint-plugin": "1.6.28",
-    "angular-eslint": "22.8.0",
+    "angular-eslint": "22.9.0",
     "cypress": "16.7.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
