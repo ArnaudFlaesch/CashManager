@@ -1,23 +1,32 @@
 name: Node.js CI
 
 # Runs on main, on pull requests and manually, so a branch with a pull request is tested once per commit.
-# Deploys once the tests pass: on a push to main, or from any branch when run manually
+# Deploys to GitHub Pages once the tests pass:
+# - automatically on a push to main
+# - manually for a branch, with "Run workflow"
+# - manually for a pull request, by adding the "deploy" label to it (then on each new commit, until the label is removed)
 on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # Adding another label doesn't run anything, so it gets its own group instead of cancelling the running tests
+  group: ${{ github.workflow }}-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'deploy' && format('-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 permissions:
   contents: read
   packages: read # to pull the backend image
 
+env:
+  DEPLOY: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'deploy') }}
+
 jobs:
   test:
+    if: github.event.action != 'labeled' || github.event.label.name == 'deploy'
     runs-on: ubuntu-latest
 
     steps:
@@ -130,7 +139,7 @@ jobs:
 
       - name: Upload pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        if: success() && env.DEPLOY == 'true'
         with:
           path: ./dist/CashManager/browser
 
@@ -146,7 +155,7 @@ jobs:
 
     runs-on: ubuntu-latest
     needs: test
-    if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: success() && (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'deploy'))
 
     steps:
       - name: Deploy to GitHub Pages
@@ -160,6 +169,7 @@ jobs:
       actions: read # only required for a private repository by github/codeql-action/upload-sarif to get the Action run status
 
     name: Codacy Security Scan
+    if: github.event.action != 'labeled'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code

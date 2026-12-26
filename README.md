@@ -203,7 +203,10 @@ Le workflow **.github/workflows/ci.yml** exécute le lint, les tests unitaires
 et les tests End-to-End :
 
 - à chaque push sur **main**, puis déploie l'application sur Github Pages ;
-- à chaque commit d'une pull request, sans la déployer ;
+- à chaque commit d'une pull request, sans la déployer, sauf si elle porte le
+  label **deploy** : l'ajout du label relance le workflow et déploie la pull
+  request sur Github Pages à la place de la version en ligne, puis chaque
+  nouveau commit est déployé jusqu'au retrait du label ;
 - à la demande, depuis l'onglet **Actions** de Github (bouton **Run
   workflow**) sur n'importe quelle branche, puis déploie la branche sur Github
   Pages à la place de la version en ligne. Avec la CLI Github :
