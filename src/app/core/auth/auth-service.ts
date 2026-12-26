@@ -8,7 +8,7 @@ import { Role } from "./role";
 import { User } from "./user";
 
 @Service()
-export class Auth {
+export class AuthService {
   private readonly USER_STORAGE_KEY = "user";
 
   public readonly isUserAdmin = computed(

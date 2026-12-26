@@ -1,89 +1,25 @@
-import { HttpErrorResponse } from "@angular/common/http";
-import { Component, computed, DestroyRef, inject } from "@angular/core";
-import { rxResource, takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { isToday } from "date-fns";
-import { catchError, map, of } from "rxjs";
+import { Component, inject } from "@angular/core";
 
-import { HttpErrorHandler } from "@core/http-error-handler";
-import { AppNotification, NotificationToDisplay, NotificationType } from "./notification";
-import { NotificationApi } from "./notification-api";
+import { NotificationService } from "./notification-service";
 import { NotificationsList } from "./notifications-list/notifications-list";
 
 @Component({
   selector: "cash-manager-notifications",
   templateUrl: "./notifications.html",
-  imports: [NotificationsList]
+  imports: [NotificationsList],
+  providers: [NotificationService]
 })
 export class Notifications {
-  private readonly notificationApi = inject(NotificationApi);
-  private readonly httpErrorHandler = inject(HttpErrorHandler);
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly notificationService = inject(NotificationService);
 
-  private readonly labels = {
-    errors: {
-      markingNotificationAsRead: "Erreur lors du traitement de la requête."
-    }
-  };
-
-  private readonly NOTIFICATION_TYPE_ICONS: Record<NotificationType, string> = {
-    [NotificationType.INFO]: "info",
-    [NotificationType.WARN]: "warning"
-  };
-
-  private readonly notifications = rxResource({
-    stream: () =>
-      this.notificationApi.getNotifications().pipe(
-        map((page) => page.content),
-        catchError(() => of([]))
-      ),
-    defaultValue: [] as AppNotification[]
-  });
-  public readonly notificationsToDisplay = computed<NotificationToDisplay[]>(() =>
-    this.notifications.value().map((notification) => ({
-      ...notification,
-      notificationDateToDisplay: this.computeDateToDisplay(notification.notificationDate),
-      notificationTypeToDisplay: this.NOTIFICATION_TYPE_ICONS[notification.notificationType]
-    }))
-  );
-  public readonly unreadNotificationsForBadge = computed(
-    () => this.notifications.value().filter((notification) => !notification.isRead).length
-  );
+  public readonly notificationsToDisplay = this.notificationService.notificationsToDisplay;
+  public readonly unreadNotificationsForBadge = this.notificationService.unreadNotificationsCount;
 
   public markNotificationAsRead(notificationId: number): void {
-    this.markNotificationsAsRead([notificationId]);
+    void this.notificationService.markAsRead([notificationId]);
   }
 
   public markAllNotificationsAsRead(): void {
-    this.markNotificationsAsRead(this.notifications.value().map((notif) => notif.id));
-  }
-
-  private markNotificationsAsRead(notificationIds: number[]): void {
-    this.notificationApi
-      .markNotificationAsRead(notificationIds)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (updatedNotifications) => {
-          const updatedIds = new Set(updatedNotifications.map((notif) => notif.id));
-          this.notifications.value.update((notifications) =>
-            [
-              ...notifications.filter((notification) => !updatedIds.has(notification.id)),
-              ...updatedNotifications
-            ].toSorted(
-              (notifA, notifB) =>
-                Date.parse(notifB.notificationDate) - Date.parse(notifA.notificationDate)
-            )
-          );
-        },
-        error: (error: HttpErrorResponse) => {
-          this.httpErrorHandler.handleError(error, this.labels.errors.markingNotificationAsRead);
-        }
-      });
-  }
-
-  private computeDateToDisplay(date: string): string {
-    const parsedDate = new Date(date);
-    return isToday(parsedDate)
-      ? parsedDate.toLocaleTimeString("fr", { hour: "2-digit", minute: "2-digit" })
-      : parsedDate.toLocaleString("fr", { day: "2-digit", month: "2-digit" });
+    void this.notificationService.markAllAsRead();
   }
 }

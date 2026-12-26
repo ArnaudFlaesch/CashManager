@@ -5,10 +5,10 @@ import { Router } from "@angular/router";
 import { firstValueFrom, throwError } from "rxjs";
 import type { MockInstance } from "vitest";
 
-import { HttpErrorHandler } from "./http-error-handler";
+import { ErrorHandlerService } from "./error-handler-service";
 
-describe("HttpErrorHandler", () => {
-  let service: HttpErrorHandler;
+describe("ErrorHandlerService", () => {
+  let service: ErrorHandlerService;
   let navigateSpy: MockInstance<Router["navigate"]>;
   let snackbarSpy: MockInstance<MatSnackBar["open"]>;
 
@@ -20,7 +20,7 @@ describe("HttpErrorHandler", () => {
   }
 
   beforeEach(() => {
-    service = TestBed.inject(HttpErrorHandler);
+    service = TestBed.inject(ErrorHandlerService);
     navigateSpy = vi.spyOn(TestBed.inject(Router), "navigate").mockResolvedValue(true);
     snackbarSpy = vi.spyOn(TestBed.inject(MatSnackBar), "open");
     vi.spyOn(console, "error").mockImplementation(() => undefined);

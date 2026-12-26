@@ -10,8 +10,8 @@ import { MatProgressSpinner } from "@angular/material/progress-spinner";
 import { Router, RouterLink } from "@angular/router";
 import { firstValueFrom } from "rxjs";
 
-import { Auth } from "@core/auth/auth";
-import { HttpErrorHandler } from "@core/http-error-handler";
+import { AuthService } from "@core/auth/auth-service";
+import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 
 @Component({
   selector: "cash-manager-login",
@@ -34,8 +34,8 @@ import { HttpErrorHandler } from "@core/http-error-handler";
   ]
 })
 export class Login {
-  private readonly auth = inject(Auth);
-  private readonly httpErrorHandler = inject(HttpErrorHandler);
+  private readonly authService = inject(AuthService);
+  private readonly errorHandlerService = inject(ErrorHandlerService);
   private readonly router = inject(Router);
 
   protected readonly labels = {
@@ -67,10 +67,10 @@ export class Login {
         action: async (loginForm) => {
           const { username, password } = loginForm().value();
           try {
-            await firstValueFrom(this.auth.login(username, password));
+            await firstValueFrom(this.authService.login(username, password));
             await this.router.navigate(["home"]);
           } catch (error) {
-            this.httpErrorHandler.handleLoginError(
+            this.errorHandlerService.handleLoginError(
               error as HttpErrorResponse,
               this.labels.errors.authenticatingUser
             );

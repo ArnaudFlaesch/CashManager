@@ -5,7 +5,7 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { MatInputHarness } from "@angular/material/input/testing";
 import { provideRouter, Router } from "@angular/router";
 
-import { HttpErrorHandler } from "@core/http-error-handler";
+import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { environment } from "@environments/environment";
 import { getElement, queryElement } from "@testing/dom";
 import { Login } from "./login";
@@ -93,7 +93,7 @@ describe("Login", () => {
 
   it("Should display an error when the user cannot log in", async () => {
     const handleLoginErrorSpy = vi
-      .spyOn(TestBed.inject(HttpErrorHandler), "handleLoginError")
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleLoginError")
       .mockImplementation(() => undefined);
 
     await logIn("username", "wrong password");

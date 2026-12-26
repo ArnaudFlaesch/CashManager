@@ -1,7 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { Router, UrlTree } from "@angular/router";
 
-import { Auth } from "./auth";
+import { AuthService } from "./auth-service";
 import { authGuard } from "./auth-guard";
 
 describe("authGuard", () => {
@@ -9,7 +9,7 @@ describe("authGuard", () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [{ provide: Auth, useValue: { userHasValidToken } }]
+      providers: [{ provide: AuthService, useValue: { userHasValidToken } }]
     });
   });
 

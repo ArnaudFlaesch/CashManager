@@ -11,7 +11,7 @@ import { fr } from "date-fns/locale/fr";
 import { of } from "rxjs";
 import type { MockInstance } from "vitest";
 
-import { HttpErrorHandler } from "@core/http-error-handler";
+import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { environment } from "@environments/environment";
 import { ConfirmModal } from "@shared/confirm-modal/confirm-modal";
 import { getElement } from "@testing/dom";
@@ -107,7 +107,7 @@ describe("Home", () => {
 
   it("Should display an error when a label cannot be created", async () => {
     const handleErrorSpy = vi
-      .spyOn(TestBed.inject(HttpErrorHandler), "handleError")
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleError")
       .mockImplementation(() => undefined);
 
     const input = await createLabel("New label");
@@ -160,7 +160,7 @@ describe("Home", () => {
 
   it("Should display an error when the label cannot be deleted", async () => {
     const handleErrorSpy = vi
-      .spyOn(TestBed.inject(HttpErrorHandler), "handleError")
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleError")
       .mockImplementation(() => undefined);
 
     deleteFirstLabel("validate");

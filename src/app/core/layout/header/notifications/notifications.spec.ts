@@ -2,7 +2,7 @@ import { HttpTestingController, provideHttpClientTesting } from "@angular/common
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { startOfYesterday } from "date-fns";
 
-import { HttpErrorHandler } from "@core/http-error-handler";
+import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { environment } from "@environments/environment";
 import { Page } from "@shared/page";
 import { getElement, queryElement } from "@testing/dom";
@@ -170,7 +170,7 @@ describe("Notifications", () => {
 
   it("Should display an error when the notifications cannot be marked as read", async () => {
     const handleErrorSpy = vi
-      .spyOn(TestBed.inject(HttpErrorHandler), "handleError")
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleError")
       .mockImplementation(() => undefined);
     await loadNotifications();
     await openMenu();

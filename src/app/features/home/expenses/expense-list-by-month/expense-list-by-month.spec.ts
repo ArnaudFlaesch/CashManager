@@ -16,7 +16,7 @@ import { BaseChartDirective } from "ng2-charts";
 import { of } from "rxjs";
 import type { MockInstance } from "vitest";
 
-import { HttpErrorHandler } from "@core/http-error-handler";
+import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { environment } from "@environments/environment";
 import { ConfirmModal } from "@shared/confirm-modal/confirm-modal";
 import { getElement, queryElement } from "@testing/dom";
@@ -192,7 +192,7 @@ describe("ExpenseListByMonth", () => {
   it("Should display an error and keep the form when the expense cannot be created", async () => {
     await loadExpenses(mockedCurrentMonth, []);
     const handleErrorSpy = vi
-      .spyOn(TestBed.inject(HttpErrorHandler), "handleError")
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleError")
       .mockImplementation(() => undefined);
     const clearSpy = vi.spyOn(
       fixture.debugElement.query(By.directive(CreateExpense)).injector.get(CreateExpense),
@@ -281,7 +281,7 @@ describe("ExpenseListByMonth", () => {
 
   it("Should display an error and no expense when they cannot be loaded", async () => {
     const handleErrorSpy = vi
-      .spyOn(TestBed.inject(HttpErrorHandler), "handleError")
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleError")
       .mockImplementation(() => undefined);
     TestBed.tick();
     expectExpensesRequest(mockedCurrentMonth).flush(null, {
