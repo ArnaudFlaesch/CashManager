@@ -59,6 +59,64 @@ Pour changer de couleur, il suffit de générer une nouvelle palette :
 puis d'adapter le fichier généré aux règles de Stylelint (noms des variables
 `$generated-palettes` et `$shared-palettes`, couleurs hexadécimales courtes).
 
+## Organisation du code
+
+### Styles
+
+Les styles sont organisés de la même façon que ceux de
+[Dash](https://github.com/ArnaudFlaesch/Dash-Web), dans **src/styles** :
+
+- **\_mixins.scss**, **\_base.scss** et **\_layout.scss** sont identiques dans
+  les deux applications : le mixin `themed` qui décline une règle en thème clair
+  et en thème sombre, les points de rupture, les styles par défaut des éléments
+  et les classes utilitaires de mise en page (`row`, `column`, `items-center`,
+  `gap-sm`, ...). Une modification de l'un de ces fichiers doit être reportée
+  dans l'autre application.
+- **\_variables.scss** porte l'identité de l'application : polices, palettes,
+  rayons des coins, espacements et couleurs des thèmes clair et sombre. Les
+  deux applications utilisent les mêmes noms de variables (`$space-sm`,
+  `$radius-lg`, `$color-accent`, ...) avec leurs propres valeurs.
+- **\_components.scss** contient les éléments propres à l'application
+  (cartes sans bordure, titres de carte, messages des listes vides).
+
+Les couleurs du thème et les styles de l'élément d'un composant sont dans un
+fichier `_<composant>-theme.scss` à côté du composant, importé par
+**src/styles.scss**. Le fichier `<composant>.scss` du composant ne contient que
+sa mise en page.
+
+### Composants et services
+
+Le code suit la même répartition que celui de Dash :
+
+- les classes **XxxApi** (fichiers **xxx-api.ts**) appellent le backend, une
+  méthode par requête, sans état ;
+- les classes **XxxService** (fichiers **xxx-service.ts**) portent les données
+  d'une fonctionnalité, leur chargement, leurs modifications et la gestion de
+  leurs erreurs (`ExpenseService`, `LabelService`, `NotificationService`,
+  ...). Un service lié à un écran est fourni par le composant qui l'utilise
+  (`providers`), si bien que ses données disparaissent avec lui, par exemple à
+  la déconnexion ;
+- les composants se limitent à l'affichage et aux interactions de
+  l'utilisateur : modales, navigation, formulaires.
+
+Une modification que le composant doit suivre (réinitialiser un formulaire,
+fermer une modale, ...) renvoie une `Promise<boolean>`, construite avec la
+fonction `settleRequest` (**src/app/shared/http/settle-request.ts**, identique
+dans les deux applications).
+
+### Imports et tests
+
+Les imports passent de préférence par les alias de **tsconfig.json**
+(`@core`, `@features`, `@shared`, `@testing`, `@environments`, ...)
+plutôt que par des chemins relatifs, comme le demande l'analyse de Codacy.
+
+Les specs des classes **XxxApi** vérifient les requêtes envoyées au backend.
+Celles des classes **XxxService** passent par le `HttpTestingController`
+d'Angular et testent les données et les erreurs sans afficher de composant.
+
+Les fonctions communes aux specs (fournisseurs de test, recherche d'éléments du
+DOM) sont dans **src/testing**, importées avec l'alias `@testing`.
+
 ## Démarrage
 
 - Installation des dépendances
