@@ -10,6 +10,7 @@ import { format, setDate } from "date-fns";
 import { fr } from "date-fns/locale/fr";
 
 import { getElement } from "@testing/dom";
+
 import { CreateExpense } from "./create-expense";
 
 describe("CreateExpense", () => {

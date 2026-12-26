@@ -5,13 +5,13 @@ import { MatIcon } from "@angular/material/icon";
 import { MatTab, MatTabGroup, MatTabLabel } from "@angular/material/tabs";
 
 import { Header } from "@core/layout/header/header";
+import { ExpenseListByMonth } from "@features/home/expenses/expense-list-by-month/expense-list-by-month";
+import { TotalExpenseByMonth } from "@features/home/expenses/total-expense-by-month/total-expense-by-month";
+import { CreateLabel } from "@features/home/labels/create-label/create-label";
+import { LabelList } from "@features/home/labels/label-list/label-list";
+import { LabelService } from "@features/home/labels/label-service";
 import { confirmWithModal } from "@shared/confirm-modal/confirm-modal";
 import { ConfirmModalData } from "@shared/confirm-modal/confirm-modal-data";
-import { ExpenseListByMonth } from "./expenses/expense-list-by-month/expense-list-by-month";
-import { TotalExpenseByMonth } from "./expenses/total-expense-by-month/total-expense-by-month";
-import { CreateLabel } from "./labels/create-label/create-label";
-import { LabelList } from "./labels/label-list/label-list";
-import { LabelService } from "./labels/label-service";
 
 @Component({
   selector: "cash-manager-home",

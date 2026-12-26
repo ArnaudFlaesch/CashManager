@@ -7,9 +7,10 @@ import { BaseChartDirective } from "ng2-charts";
 
 import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { environment } from "@environments/environment";
+import { MonthlyExpenseTotal } from "@features/home/expenses/monthly-expense-total";
 import { Label } from "@features/home/labels/label";
 import { getElement, queryElement } from "@testing/dom";
-import { MonthlyExpenseTotal } from "../monthly-expense-total";
+
 import { TotalExpenseByMonth } from "./total-expense-by-month";
 
 describe("TotalExpenseByMonth", () => {

@@ -9,10 +9,11 @@ import { Router } from "@angular/router";
 
 import { Role } from "@core/auth/role";
 import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
+import { ImportConfigModal } from "@core/layout/header/import-config-modal/import-config-modal";
 import { environment } from "@environments/environment";
 import { queryElement } from "@testing/dom";
+
 import { Header } from "./header";
-import { ImportConfigModal } from "./import-config-modal/import-config-modal";
 
 describe("Header", () => {
   let fixture: ComponentFixture<Header>;

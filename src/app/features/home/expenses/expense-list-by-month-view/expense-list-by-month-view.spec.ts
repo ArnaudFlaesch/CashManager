@@ -5,9 +5,10 @@ import { By } from "@angular/platform-browser";
 import { fr } from "date-fns/locale/fr";
 import { BaseChartDirective } from "ng2-charts";
 
+import { Expense } from "@features/home/expenses/expense";
 import { getChartOptions } from "@shared/chart-options";
 import { getElement, queryElement } from "@testing/dom";
-import { Expense } from "../expense";
+
 import { ExpenseListByMonthView } from "./expense-list-by-month-view";
 
 describe("ExpenseListByMonthView", () => {

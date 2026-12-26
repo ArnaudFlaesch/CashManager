@@ -1,8 +1,9 @@
 import { DOCUMENT, inject, Service } from "@angular/core";
 
-import { ConfigApi } from "./config-api";
+import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { settleRequest } from "@shared/http/settle-request";
-import { ErrorHandlerService } from "./error-handler/error-handler-service";
+
+import { ConfigApi } from "./config-api";
 
 /** Export of the user's data to a file, and import of such a file. */
 @Service()

@@ -18,10 +18,10 @@ import {
 import { MatIcon } from "@angular/material/icon";
 import { MatInput } from "@angular/material/input";
 
+import { ExpenseFormModel } from "@features/home/expenses/expense-form-model";
+import { InsertExpensePayload } from "@features/home/expenses/insert-expense-payload";
 import { Label } from "@features/home/labels/label";
 import { formatDateWithOffsetToUtc } from "@shared/utc-date";
-import { ExpenseFormModel } from "../expense-form-model";
-import { InsertExpensePayload } from "../insert-expense-payload";
 
 @Component({
   selector: "cash-manager-create-expense",

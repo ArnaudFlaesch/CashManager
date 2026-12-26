@@ -1,8 +1,9 @@
 import { inject, Service, signal } from "@angular/core";
 import { rxResource } from "@angular/core/rxjs-interop";
 
-import { settleRequest } from "@shared/http/settle-request";
 import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
+import { settleRequest } from "@shared/http/settle-request";
+
 import { Label } from "./label";
 import { LabelApi } from "./label-api";
 

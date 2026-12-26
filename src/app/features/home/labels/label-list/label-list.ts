@@ -3,7 +3,7 @@ import { MatIconButton } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
 import { MatTooltip } from "@angular/material/tooltip";
 
-import { Label } from "../label";
+import { Label } from "@features/home/labels/label";
 
 @Component({
   selector: "cash-manager-label-list",

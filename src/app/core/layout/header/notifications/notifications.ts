@@ -1,7 +1,8 @@
 import { Component, inject } from "@angular/core";
 
+import { NotificationsList } from "@core/layout/header/notifications/notifications-list/notifications-list";
+
 import { NotificationService } from "./notification-service";
-import { NotificationsList } from "./notifications-list/notifications-list";
 
 @Component({
   selector: "cash-manager-notifications",

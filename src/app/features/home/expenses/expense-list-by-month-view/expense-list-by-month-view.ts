@@ -15,9 +15,9 @@ import { ChartData } from "chart.js";
 import { addMonths, startOfMonth, subMonths } from "date-fns";
 import { BaseChartDirective } from "ng2-charts";
 
+import { Expense } from "@features/home/expenses/expense";
 import { Label } from "@features/home/labels/label";
 import { getChartOptions, getSeriesColor } from "@shared/chart-options";
-import { Expense } from "../expense";
 
 @Component({
   selector: "cash-manager-expense-list-by-month-view",

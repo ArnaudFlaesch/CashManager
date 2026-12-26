@@ -2,8 +2,9 @@ import { computed, inject, Service, signal } from "@angular/core";
 import { rxResource } from "@angular/core/rxjs-interop";
 import { endOfMonth, startOfMonth } from "date-fns";
 
-import { settleRequest } from "@shared/http/settle-request";
 import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
+import { settleRequest } from "@shared/http/settle-request";
+
 import { Expense } from "./expense";
 import { ExpenseApi } from "./expense-api";
 import { InsertExpensePayload } from "./insert-expense-payload";

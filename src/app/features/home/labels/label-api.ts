@@ -3,6 +3,7 @@ import { inject, Service } from "@angular/core";
 import { Observable } from "rxjs";
 
 import { environment } from "@environments/environment";
+
 import { Label } from "./label";
 
 @Service()

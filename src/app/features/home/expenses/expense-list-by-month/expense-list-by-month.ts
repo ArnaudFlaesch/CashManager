@@ -4,13 +4,13 @@ import { MatDialog } from "@angular/material/dialog";
 import { MatIcon } from "@angular/material/icon";
 
 import { ThemeService } from "@core/theme/theme-service";
+import { CreateExpense } from "@features/home/expenses/create-expense/create-expense";
+import { ExpenseListByMonthView } from "@features/home/expenses/expense-list-by-month-view/expense-list-by-month-view";
+import { ExpenseService } from "@features/home/expenses/expense-service";
+import { InsertExpensePayload } from "@features/home/expenses/insert-expense-payload";
 import { Label } from "@features/home/labels/label";
 import { confirmWithModal } from "@shared/confirm-modal/confirm-modal";
 import { ConfirmModalData } from "@shared/confirm-modal/confirm-modal-data";
-import { CreateExpense } from "../create-expense/create-expense";
-import { ExpenseListByMonthView } from "../expense-list-by-month-view/expense-list-by-month-view";
-import { ExpenseService } from "../expense-service";
-import { InsertExpensePayload } from "../insert-expense-payload";
 
 @Component({
   selector: "cash-manager-expense-list-by-month",

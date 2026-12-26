@@ -1,8 +1,8 @@
 import { TestBed } from "@angular/core/testing";
 import { Router, UrlTree } from "@angular/router";
 
-import { AuthService } from "./auth-service";
 import { authGuard } from "./auth-guard";
+import { AuthService } from "./auth-service";
 
 describe("authGuard", () => {
   const userHasValidToken = vi.fn<() => boolean>();

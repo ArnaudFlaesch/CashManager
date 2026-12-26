@@ -1,9 +1,9 @@
 import { Component, inject, input } from "@angular/core";
 
 import { ThemeService } from "@core/theme/theme-service";
+import { MonthlyTotalService } from "@features/home/expenses/monthly-total-service";
+import { TotalExpenseByMonthView } from "@features/home/expenses/total-expense-by-month-view/total-expense-by-month-view";
 import { Label } from "@features/home/labels/label";
-import { MonthlyTotalService } from "../monthly-total-service";
-import { TotalExpenseByMonthView } from "../total-expense-by-month-view/total-expense-by-month-view";
 
 @Component({
   selector: "cash-manager-total-expense-by-month",

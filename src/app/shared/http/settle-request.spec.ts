@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from "@angular/common/http";
 import { of, throwError } from "rxjs";
 import { vi } from "vitest";
+
 import { settleRequest } from "./settle-request";
 
 describe("settleRequest", () => {

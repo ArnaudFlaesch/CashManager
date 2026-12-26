@@ -3,8 +3,9 @@ import { rxResource } from "@angular/core/rxjs-interop";
 import { isToday } from "date-fns";
 import { catchError, map, of } from "rxjs";
 
-import { settleRequest } from "@shared/http/settle-request";
 import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
+import { settleRequest } from "@shared/http/settle-request";
+
 import { AppNotification, NotificationToDisplay, NotificationType } from "./notification";
 import { NotificationApi } from "./notification-api";
 

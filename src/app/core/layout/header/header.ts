@@ -5,10 +5,10 @@ import { Router } from "@angular/router";
 
 import { AuthService } from "@core/auth/auth-service";
 import { ConfigService } from "@core/config-service";
+import { HeaderActions } from "@core/layout/header/header-actions/header-actions";
+import { ImportConfigModal } from "@core/layout/header/import-config-modal/import-config-modal";
+import { Notifications } from "@core/layout/header/notifications/notifications";
 import { ThemeService } from "@core/theme/theme-service";
-import { HeaderActions } from "./header-actions/header-actions";
-import { ImportConfigModal } from "./import-config-modal/import-config-modal";
-import { Notifications } from "./notifications/notifications";
 
 @Component({
   selector: "cash-manager-header",

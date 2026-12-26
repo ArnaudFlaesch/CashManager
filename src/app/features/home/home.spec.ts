@@ -13,10 +13,11 @@ import type { MockInstance } from "vitest";
 
 import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { environment } from "@environments/environment";
+import { Label } from "@features/home/labels/label";
 import { ConfirmModal } from "@shared/confirm-modal/confirm-modal";
 import { getElement } from "@testing/dom";
+
 import { Home } from "./home";
-import { Label } from "./labels/label";
 
 describe("Home", () => {
   const labelData: Label[] = [
