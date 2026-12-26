@@ -1,11 +1,11 @@
 <section class="card">
-  <div id="total-header" class="row">
+  <div id="total-header" class="row wrap items-center justify-between gap-sm">
     <h2 id="total-title" class="card-title">
       <mat-icon>show_chart</mat-icon>
       {{ labels.title }}
     </h2>
 
-    <div id="label-filter" class="row">
+    <div id="label-filter" class="row items-center gap-xs">
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>{{ labels.expenseLabels }}</mat-label>
         <mat-select [formField]="labelForm">

@@ -1,11 +1,11 @@
-<div id="brand" class="row">
+<div id="brand" class="row items-center gap-sm">
   <img ngSrc="assets/logo.svg" width="512" height="512" priority alt="" id="brand-logo" />
   <span id="brand-name" class="ellipsis">{{ labels.appName }}</span>
 </div>
 
 <cash-manager-header-actions
   id="header-actions"
-  class="row"
+  class="row items-center"
   [isDarkMode]="isDarkMode()"
   (darkModeToggled)="toggleTheme($event)"
   (configDownloadRequested)="downloadConfig()"

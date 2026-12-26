@@ -1,19 +1,13 @@
-@use "variables" as *;
+@use "mixins" as *;
 
 #total-header {
-  flex-wrap: wrap;
-  justify-content: space-between;
-  margin-bottom: $space-m;
+  margin-bottom: $space-md;
 
   #total-title {
     margin: 0;
   }
 
-  #label-filter {
-    gap: $space-xs;
-
-    mat-form-field {
-      width: 14rem;
-    }
+  #label-filter mat-form-field {
+    width: 14rem;
   }
 }

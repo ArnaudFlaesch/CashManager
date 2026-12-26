@@ -1,9 +1,8 @@
-@use "variables" as *;
+@use "mixins" as *;
 
-// The theme colors are set in _label-list.theme.scss
+// The theme colors are set in _label-list-theme.scss
 #label-list {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: $space-s;
+  @include grid-columns(4, $space-sm);
 
   @media (width <= $breakpoint-xl) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -23,28 +22,23 @@
 }
 
 .label-container {
-  display: flex;
-  align-items: center;
-  gap: $space-s;
   min-width: 0;
-  padding: $space-xs $space-xs $space-xs $space-m;
+  padding: $space-xs $space-xs $space-xs $space-md;
   border-radius: $radius-pill;
+  transition: border-color 0.15s ease;
 
-  @include transition(border-color 0.15s ease);
+  .label-icon,
+  .delete-label-button {
+    flex: 0 0 auto;
+  }
 
   .label-icon {
     @include icon-size(1.125rem);
-
-    flex: 0 0 auto;
   }
 
   .label-name {
     flex: 1;
     min-width: 0;
     font-weight: 500;
-  }
-
-  .delete-label-button {
-    flex: 0 0 auto;
   }
 }

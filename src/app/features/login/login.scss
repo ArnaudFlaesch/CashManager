@@ -1,29 +1,26 @@
-@use "variables" as *;
+@use "mixins" as *;
 
-// The theme colors are set in _login.theme.scss
+// The theme colors are set in _login-theme.scss
 #login-card {
-  gap: 0;
-  align-items: center;
   width: 100%;
   max-width: 24rem;
-  padding: $space-l;
-  border-radius: $radius-l;
+  padding: $space-lg;
+  border-radius: $radius-lg;
   box-sizing: border-box;
 
   @media (width <= $breakpoint-sm) {
-    padding: $space-l $space-m;
+    padding: $space-lg $space-md;
   }
 
   #login-logo img {
     display: block;
     height: 4rem;
     width: 4rem;
-    margin-inline: auto;
   }
 
   #login-page-title {
-    margin: $space-s 0 0;
-    font-family: $font-display;
+    margin: $space-sm 0 0;
+    font-family: $font-family-display;
     font-size: 2rem;
     font-weight: 800;
     line-height: 1.2;
@@ -35,16 +32,11 @@
 }
 
 #login-form {
-  gap: 0;
   width: 100%;
-  margin-top: $space-l;
-
-  mat-form-field {
-    width: 100%;
-  }
+  margin-top: $space-lg;
 
   #login-button {
     height: 2.75rem;
-    margin-top: $space-s;
+    margin-top: $space-sm;
   }
 }

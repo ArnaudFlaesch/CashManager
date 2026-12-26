@@ -1,4 +1,4 @@
-<div id="month-navigation" class="row">
+<div id="month-navigation" class="row items-center gap-xs">
   <button
     type="button"
     (click)="selectPreviousMonth()"
@@ -31,14 +31,14 @@
   </button>
 </div>
 
-<div id="expenses-layout">
+<div id="expenses-layout" class="row gap-md">
   <section id="chart-card" class="card">
     <h2 class="card-title">
       <mat-icon>bar_chart</mat-icon>
       {{ labels.expensesByLabel }}
     </h2>
     @if (expenses().length) {
-      <div class="chart chart-container">
+      <div class="chart-container">
         <canvas baseChart [data]="expensesByLabelChart()" [options]="chartOptions()" type="bar"></canvas>
       </div>
     } @else {
@@ -49,16 +49,16 @@
     }
   </section>
 
-  <section id="month-details" class="card stack">
-    <div id="month-total" class="stack">
-      <span id="month-total-label">{{ labels.totalForMonth }}</span>
+  <section id="month-details" class="card column gap-sm">
+    <div id="month-total" class="column gap-xs">
+      <span id="month-total-label" class="overline">{{ labels.totalForMonth }}</span>
       <span id="month-total-value">{{ totalForMonth() | currency: "EUR" : "symbol" : "1.2-2" : "fr" }}</span>
     </div>
 
     @if (expenses().length) {
       <ul id="expenses-list">
         @for (expense of expenses(); track expense.id) {
-          <li class="expense-row row">
+          <li class="expense-row row items-center gap-sm">
             <span class="expense-date muted-text">{{ expense.expenseDate | date: "dd/MM" }}</span>
             <span class="expense-label ellipsis">{{ labelNames().get(expense.labelId) }}</span>
             <span class="expense-amount">{{ expense.amount | currency: "EUR" : "symbol" : "1.2-2" : "fr" }}</span>

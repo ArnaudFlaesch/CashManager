@@ -1,0 +1,71 @@
+@use "mixins" as *;
+
+// Building blocks of CashManager, combined with the classes of the components in the templates
+
+// Page with a single card centered on the screen
+.centered-page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: $space-md;
+  box-sizing: border-box;
+}
+
+// Raised surface containing a section of a page, with an optional title. Soft and borderless,
+// unlike the bordered widgets of Dash
+.card {
+  padding: $space-lg * 0.75;
+  border-radius: $radius-lg;
+  box-sizing: border-box;
+
+  @include themed {
+    background-color: $color-surface;
+    box-shadow: $shadow;
+  }
+}
+
+// Title with its icon in a round badge
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin: 0 0 $space-md;
+  font-family: $font-family-display;
+  font-size: 1.125rem;
+  font-weight: 800;
+
+  mat-icon {
+    @include icon-size(1.25rem);
+
+    flex: 0 0 auto;
+    padding: $space-sm * 0.75;
+    border-radius: $radius-pill;
+
+    @include themed {
+      background-color: $color-accent-soft;
+      color: $color-accent;
+    }
+  }
+}
+
+// Message displayed in place of an empty list or chart
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-lg $space-md;
+  text-align: center;
+
+  @include themed {
+    color: $color-muted-text;
+  }
+
+  > mat-icon {
+    @include icon-size(2.5rem);
+
+    @include themed {
+      color: $color-border;
+    }
+  }
+}

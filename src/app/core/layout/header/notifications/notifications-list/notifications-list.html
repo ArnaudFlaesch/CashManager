@@ -32,7 +32,7 @@
 
   @for (notification of notificationsList(); track notification.id) {
     <div
-      class="notification-container row"
+      class="notification-container row items-center gap-sm"
       [class.unread-notification]="!notification.isRead"
       [class.info]="notification.notificationType === NotificationType.INFO"
       [class.warn]="notification.notificationType === NotificationType.WARN"

@@ -1,14 +1,13 @@
 @use "sass:color";
-@use "variables" as *;
+@use "mixins" as *;
 
 // Size of the Material icon button used to mark a notification as read
 $notification-button-size: 48px;
 
 // Same style as the notifications of Dash, the colors of the info notifications are set
-// in _notifications-list.theme.scss
+// in _notifications-list-theme.scss
 .notification-container {
-  gap: $space-s;
-  padding: $space-xs $space-m;
+  padding: $space-xs $space-md;
   border-left: 3px solid transparent;
 
   // The message takes the remaining space, so that the date and the icons are never shrunk
@@ -20,7 +19,8 @@ $notification-button-size: 48px;
 
   .notification-date,
   .notification-type-icon,
-  .mark-notification-as-read-button {
+  .mark-notification-as-read-button,
+  .mark-notification-as-read-placeholder {
     flex-shrink: 0;
   }
 
@@ -30,7 +30,6 @@ $notification-button-size: 48px;
 
   // Keeps the icons of the read notifications aligned with the ones of the unread notifications
   .mark-notification-as-read-placeholder {
-    flex-shrink: 0;
     width: $notification-button-size;
   }
 

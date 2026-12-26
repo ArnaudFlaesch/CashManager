@@ -1,10 +1,10 @@
-@use "variables" as *;
+@use "mixins" as *;
 
 // Amount, date, label and submit button on one line, wrapped on smaller screens
 #expense-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) auto;
-  gap: $space-s $space-m;
+  gap: $space-sm $space-md;
   align-items: start;
 
   @media (width <= $breakpoint-lg) {

@@ -1,4 +1,4 @@
-@use "variables" as *;
+@use "mixins" as *;
 
 // Theme colors of the error page: its texts are not muted like the ones of the other empty states
 #error-card {

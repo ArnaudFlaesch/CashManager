@@ -1,12 +1,12 @@
 <div id="login-page" class="centered-page">
-  <div id="login-card" class="stack">
+  <div id="login-card" class="column items-center">
     <a routerLink="/home" id="login-logo">
       <img ngSrc="assets/logo.svg" width="512" height="512" priority [alt]="labels.logoAlt" />
     </a>
     <h1 id="login-page-title">{{ labels.title }}</h1>
     <p id="login-page-subtitle" class="muted-text">{{ labels.subtitle }}</p>
 
-    <form id="login-form" class="stack" [formRoot]="loginForm">
+    <form id="login-form" class="column" [formRoot]="loginForm">
       <mat-form-field appearance="outline">
         <mat-label>{{ labels.usernameLabel }}</mat-label>
         <mat-icon matPrefix>person</mat-icon>
@@ -47,7 +47,7 @@
         type="submit"
         [disabled]="loginForm().invalid() || loginForm().submitting()"
       >
-        <span class="row">
+        <span class="row items-center gap-sm">
           @if (loginForm().submitting()) {
             <mat-spinner diameter="20" />
           }

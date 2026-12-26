@@ -1,6 +1,6 @@
-<div id="label-list" class="grid">
+<div id="label-list">
   @for (label of expenseLabels(); track label.id) {
-    <div class="label-container">
+    <div class="label-container row items-center gap-sm">
       <mat-icon class="label-icon accent-text">sell</mat-icon>
       <span class="label-name ellipsis">{{ label.label }}</span>
       <button
