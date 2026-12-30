@@ -1,17 +1,17 @@
-<form id="create-label-form" class="row items-center gap-sm" [formRoot]="labelForm">
+<form [formRoot]="labelForm" class="row items-center gap-sm" id="create-label-form">
   <mat-form-field appearance="outline" subscriptSizing="dynamic">
     <mat-label>{{ labels.newLabel }}</mat-label>
     <input
-      type="text"
-      id="label-form"
-      [placeholder]="labels.labelPlaceholder"
       [attr.aria-label]="labels.labelAriaLabel"
-      matInput
       [formField]="labelForm.label"
+      [placeholder]="labels.labelPlaceholder"
+      id="label-form"
+      matInput
+      type="text"
     />
   </mat-form-field>
 
-  <button id="create-label-button" type="submit" mat-flat-button [disabled]="isSubmitting()">
+  <button [disabled]="isSubmitting()" id="create-label-button" mat-flat-button type="submit">
     <mat-icon>add</mat-icon>
     {{ labels.add }}
   </button>

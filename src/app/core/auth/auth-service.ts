@@ -11,13 +11,11 @@ import { User } from "./user";
 @Service()
 export class AuthService {
   private readonly USER_STORAGE_KEY = "user";
-
+  private readonly http = inject(HttpClient);
+  private readonly currentUser = signal<User | null>(this.readStoredUser());
   public readonly isUserAdmin = computed(
     () => this.currentUser()?.roles.includes(Role.ROLE_ADMIN) ?? false
   );
-
-  private readonly http = inject(HttpClient);
-  private readonly currentUser = signal<User | null>(this.readStoredUser());
 
   public login(username: string, password: string): Observable<User> {
     return this.http

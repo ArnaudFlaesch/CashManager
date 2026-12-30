@@ -17,20 +17,17 @@ import { ThemeService } from "@core/theme/theme-service";
   imports: [NgOptimizedImage, HeaderActions, Notifications]
 })
 export class Header {
-  private readonly dialog = inject(MatDialog);
-  private readonly authService = inject(AuthService);
-  private readonly router = inject(Router);
-  private readonly configService = inject(ConfigService);
-  private readonly themeService = inject(ThemeService);
-
   protected readonly labels = {
     appName: "CashManager"
   };
-
-  private readonly IMPORT_CONFIG_MODAL_WIDTH = "640px";
-
-  public readonly isDarkMode = this.themeService.isDarkMode;
+  private readonly dialog = inject(MatDialog);
+  private readonly authService = inject(AuthService);
   public readonly canUserSeeNotifications = this.authService.isUserAdmin;
+  private readonly router = inject(Router);
+  private readonly configService = inject(ConfigService);
+  private readonly themeService = inject(ThemeService);
+  public readonly isDarkMode = this.themeService.isDarkMode;
+  private readonly IMPORT_CONFIG_MODAL_WIDTH = "640px";
 
   public downloadConfig(): void {
     void this.configService.downloadConfig();

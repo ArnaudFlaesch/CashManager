@@ -27,7 +27,7 @@ export class HeaderActions {
   public readonly configDownloadRequested = output();
   public readonly configImportRequested = output();
   public readonly logoutRequested = output();
-
+  public readonly dashApplicationUrl = "https://arnaudflaesch.github.io/Dash-Web/";
   protected readonly labels = {
     applications: "Applications",
     dash: "Dash",
@@ -37,6 +37,4 @@ export class HeaderActions {
     importConfig: "Importer une configuration",
     logout: "Déconnexion"
   };
-
-  public readonly dashApplicationUrl = "https://arnaudflaesch.github.io/Dash-Web/";
 }

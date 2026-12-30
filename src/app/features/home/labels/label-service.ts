@@ -26,9 +26,8 @@ export class LabelService {
         .pipe(this.errorHandlerService.catchError<Label[]>(this.ERROR_MESSAGES.gettingLabels, [])),
     defaultValue: []
   });
-  private readonly creatingLabel = signal(false);
-
   public readonly expenseLabels = this.labelsResource.value.asReadonly();
+  private readonly creatingLabel = signal(false);
   public readonly isCreatingLabel = this.creatingLabel.asReadonly();
 
   /** Resolves with true once the label is created, errors are already handled. */

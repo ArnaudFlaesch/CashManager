@@ -4,17 +4,17 @@
       <mat-icon class="label-icon accent-text">sell</mat-icon>
       <span class="label-name ellipsis">{{ label.label }}</span>
       <button
-        type="button"
-        mat-icon-button
-        class="delete-label-button"
-        [matTooltip]="labels.deleteLabel"
         (click)="labelDeletionRequested.emit(label.id)"
+        [matTooltip]="labels.deleteLabel"
+        class="delete-label-button"
+        mat-icon-button
+        type="button"
       >
         <mat-icon>delete_outline</mat-icon>
       </button>
     </div>
   } @empty {
-    <div id="no-label-message" class="empty-state">
+    <div class="empty-state" id="no-label-message">
       <mat-icon>sell</mat-icon>
       <span>{{ labels.noLabel }}</span>
     </div>

@@ -48,18 +48,6 @@ export class ExpenseListByMonthView {
   public readonly selectedMonth = model.required<Date>();
   /** Emitted with the id of the expense to delete, once the user clicks on its delete button. */
   public readonly expenseDeletionRequested = output<number>();
-
-  protected readonly labels = {
-    previousMonth: "Mois précédent",
-    nextMonth: "Mois suivant",
-    selectMonth: "Sélectionnez un mois",
-    expensesByLabel: "Dépenses par étiquette",
-    noExpense: "Aucune dépense ce mois-ci.",
-    totalForMonth: "Total ce mois",
-    deleteExpense: "Supprimer la dépense",
-    expensesChart: "Dépenses"
-  };
-
   public readonly selectedMonthForm = form(this.selectedMonth);
   public readonly labelNames = computed(
     () => new Map(this.expenseLabels().map((label) => [label.id, label.label]))
@@ -72,6 +60,17 @@ export class ExpenseListByMonthView {
         .toFixed(10)
     )
   );
+  public readonly chartOptions = computed(() => getChartOptions(this.isDarkMode()));
+  protected readonly labels = {
+    previousMonth: "Mois précédent",
+    nextMonth: "Mois suivant",
+    selectMonth: "Sélectionnez un mois",
+    expensesByLabel: "Dépenses par étiquette",
+    noExpense: "Aucune dépense ce mois-ci.",
+    totalForMonth: "Total ce mois",
+    deleteExpense: "Supprimer la dépense",
+    expensesChart: "Dépenses"
+  };
   /** Position of each label by id, so that a label keeps its color whatever the expenses of the month. */
   private readonly labelPositions = computed(
     () =>
@@ -81,7 +80,6 @@ export class ExpenseListByMonthView {
           .map((label, index) => [label.id, index])
       )
   );
-  public readonly chartOptions = computed(() => getChartOptions(this.isDarkMode()));
   public readonly expensesByLabelChart = computed<ChartData<"bar">>(() => {
     const totalByLabel = new Map<number, number>();
     for (const { labelId, amount } of this.expenses()) {

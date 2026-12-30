@@ -12,17 +12,15 @@ import { InsertExpensePayload } from "./insert-expense-payload";
 /** Expenses of the selected month, reloaded when another month is selected. */
 @Service({ autoProvided: false })
 export class ExpenseService {
+  /** Writable, as it is bound to the month picker. Any day of the month may be typed in it. */
+  public readonly selectedMonth = signal(startOfMonth(new Date()));
   private readonly expenseApi = inject(ExpenseApi);
   private readonly errorHandlerService = inject(ErrorHandlerService);
-
   private readonly ERROR_MESSAGES = {
     creatingExpense: "Erreur lors de l'ajout de la dépense.",
     deletingExpense: "Erreur lors de la suppression de la dépense.",
     gettingExpenses: "Erreur lors de la récupération des dépenses."
   };
-
-  /** Writable, as it is bound to the month picker. Any day of the month may be typed in it. */
-  public readonly selectedMonth = signal(startOfMonth(new Date()));
   private readonly month = computed(() => startOfMonth(this.selectedMonth()), {
     equal: (monthA, monthB) => monthA.getTime() === monthB.getTime()
   });
@@ -36,9 +34,8 @@ export class ExpenseService {
         ),
     defaultValue: []
   });
-  private readonly creatingExpense = signal(false);
-
   public readonly expenses = this.expensesResource.value.asReadonly();
+  private readonly creatingExpense = signal(false);
   public readonly isCreatingExpense = this.creatingExpense.asReadonly();
 
   /** Resolves with true once the expense is created, errors are already handled. */

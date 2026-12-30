@@ -22,13 +22,11 @@ const VALIDATE_RESULT = "validate";
 })
 export class ConfirmModal {
   public readonly data = inject<ConfirmModalData>(MAT_DIALOG_DATA);
-
+  public readonly validateResult = VALIDATE_RESULT;
   protected readonly labels = {
     cancel: "Annuler",
     validate: "Valider"
   };
-
-  public readonly validateResult = VALIDATE_RESULT;
 }
 
 /** Opens the confirmation modal. Emits once the user validates the action, completes otherwise. */

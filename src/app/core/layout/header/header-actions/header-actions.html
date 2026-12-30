@@ -1,28 +1,28 @@
 <ng-content />
 
 <button
-  type="button"
-  mat-icon-button
-  [matTooltip]="labels.applications"
   [attr.aria-label]="labels.applications"
   [matMenuTriggerFor]="appsMenu"
+  [matTooltip]="labels.applications"
+  mat-icon-button
+  type="button"
 >
   <mat-icon>apps</mat-icon>
 </button>
 
 <button
-  type="button"
-  id="cashmanager-menu"
-  [matTooltip]="labels.userMenu"
   [attr.aria-label]="labels.userMenu"
-  mat-icon-button
   [matMenuTriggerFor]="cashManagerMenu"
+  [matTooltip]="labels.userMenu"
+  id="cashmanager-menu"
+  mat-icon-button
+  type="button"
 >
   <mat-icon>account_circle</mat-icon>
 </button>
 
 <mat-menu #appsMenu="matMenu">
-  <a mat-menu-item [href]="dashApplicationUrl">
+  <a [href]="dashApplicationUrl" mat-menu-item>
     <mat-icon>dashboard</mat-icon>
     <span>{{ labels.dash }}</span>
   </a>
@@ -33,24 +33,24 @@
     <div class="row items-center gap-sm">
       <mat-icon>light_mode</mat-icon>
       <mat-slide-toggle
-        [checked]="isDarkMode()"
         (change)="darkModeToggled.emit($event.checked)"
         [aria-label]="labels.darkTheme"
+        [checked]="isDarkMode()"
       />
       <mat-icon>dark_mode</mat-icon>
     </div>
   </div>
   <mat-divider />
-  <button type="button" mat-menu-item (click)="configDownloadRequested.emit()" id="download-config-button">
+  <button (click)="configDownloadRequested.emit()" id="download-config-button" mat-menu-item type="button">
     <mat-icon>download</mat-icon>
     <span>{{ labels.downloadConfig }}</span>
   </button>
-  <button type="button" mat-menu-item (click)="configImportRequested.emit()" id="open-import-config-modal">
+  <button (click)="configImportRequested.emit()" id="open-import-config-modal" mat-menu-item type="button">
     <mat-icon>upload</mat-icon>
     <span>{{ labels.importConfig }}</span>
   </button>
   <mat-divider />
-  <button type="button" mat-menu-item (click)="logoutRequested.emit()" id="logout-button">
+  <button (click)="logoutRequested.emit()" id="logout-button" mat-menu-item type="button">
     <mat-icon>logout</mat-icon>
     <span>{{ labels.logout }}</span>
   </button>

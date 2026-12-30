@@ -1,56 +1,56 @@
-<form id="expense-form" [formRoot]="expenseForm">
+<form [formRoot]="expenseForm" id="expense-form">
   <mat-form-field appearance="outline" id="expense-amount-container">
     <mat-label>{{ labels.amount }}</mat-label>
     <mat-icon matPrefix>euro</mat-icon>
     <input
-      id="expense-amount"
-      type="number"
-      step=".01"
-      matInput
+      [attr.aria-label]="labels.amount"
       [formField]="expenseForm.amount"
       [placeholder]="labels.amountPlaceholder"
-      [attr.aria-label]="labels.amount"
+      id="expense-amount"
+      matInput
+      step=".01"
+      type="number"
     />
   </mat-form-field>
 
   <mat-form-field appearance="outline" id="expense-date-container">
     <mat-label>{{ labels.date }}</mat-label>
     <input
+      [attr.aria-label]="labels.date"
       [formField]="expenseForm.date"
-      matInput
-      id="expense-date"
       [matDatepicker]="picker"
       [placeholder]="labels.datePlaceholder"
-      [attr.aria-label]="labels.date"
+      id="expense-date"
+      matInput
       readonly
     />
     <mat-hint>{{ labels.dateHint }}</mat-hint>
-    <mat-datepicker-toggle matSuffix [for]="picker" />
+    <mat-datepicker-toggle [for]="picker" matSuffix />
     <mat-datepicker #picker />
   </mat-form-field>
 
   <mat-form-field appearance="outline">
     <mat-label>{{ labels.label }}</mat-label>
     <input
-      type="text"
-      id="expense-label"
-      [placeholder]="labels.labelPlaceholder"
       [attr.aria-label]="labels.labelAriaLabel"
-      matInput
       [formField]="expenseForm.label"
       [matAutocomplete]="auto"
+      [placeholder]="labels.labelPlaceholder"
+      id="expense-label"
+      matInput
+      type="text"
     />
 
     <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayLabel">
       @for (option of filteredOptions(); track option.id) {
-        <mat-option class="label-autocomplete-option" [value]="option">
+        <mat-option [value]="option" class="label-autocomplete-option">
           {{ option.label }}
         </mat-option>
       }
     </mat-autocomplete>
   </mat-form-field>
 
-  <button id="add-expense-button" type="submit" [disabled]="!canCreateExpense()" mat-flat-button>
+  <button [disabled]="!canCreateExpense()" id="add-expense-button" mat-flat-button type="submit">
     <mat-icon>add</mat-icon>
     {{ labels.add }}
   </button>

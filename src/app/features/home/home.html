@@ -1,7 +1,7 @@
 <cash-manager-header />
 
 <main id="page-content">
-  <mat-tab-group id="home-tabs" mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="200ms">
+  <mat-tab-group animationDuration="200ms" id="home-tabs" mat-align-tabs="start" mat-stretch-tabs="false">
     <mat-tab>
       <ng-template mat-tab-label>
         <mat-icon class="tab-icon">receipt_long</mat-icon>
@@ -33,11 +33,11 @@
           {{ labels.expenseLabels }}
         </h2>
 
-        <cash-manager-create-label [isSubmitting]="isCreatingLabel()" (labelSubmitted)="addLabel($event)" />
+        <cash-manager-create-label (labelSubmitted)="addLabel($event)" [isSubmitting]="isCreatingLabel()" />
 
         <cash-manager-label-list
-          [expenseLabels]="expenseLabels()"
           (labelDeletionRequested)="openDeleteLabelDialog($event)"
+          [expenseLabels]="expenseLabels()"
         />
       </section>
     </mat-tab>

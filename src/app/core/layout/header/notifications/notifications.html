@@ -1,6 +1,6 @@
 <cash-manager-notifications-list
-  (notificationRead)="markNotificationAsRead($event)"
   (allNotificationsRead)="markAllNotificationsAsRead()"
-  [unreadNotificationsForBadge]="unreadNotificationsForBadge()"
+  (notificationRead)="markNotificationAsRead($event)"
   [notificationsList]="notificationsToDisplay()"
+  [unreadNotificationsForBadge]="unreadNotificationsForBadge()"
 />

@@ -22,14 +22,12 @@ export class NotificationsList {
   public readonly unreadNotificationsForBadge = input<number>(0);
   public readonly notificationRead = output<number>();
   public readonly allNotificationsRead = output();
-
+  public readonly NotificationType = NotificationType;
   protected readonly labels = {
     notifications: "Notifications",
     markAllAsRead: "Marquer tout comme lu",
     markAsRead: "Marquer comme lu"
   };
-
-  public readonly NotificationType = NotificationType;
 
   public markNotificationAsRead(notificationId: number, event: Event): void {
     // Keeps the menu open

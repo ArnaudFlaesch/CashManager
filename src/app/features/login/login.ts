@@ -34,10 +34,7 @@ import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
   ]
 })
 export class Login {
-  private readonly authService = inject(AuthService);
-  private readonly errorHandlerService = inject(ErrorHandlerService);
-  private readonly router = inject(Router);
-
+  public readonly isPasswordVisible = signal(false);
   protected readonly labels = {
     logoAlt: "cash manager logo",
     title: "CashManager",
@@ -53,8 +50,9 @@ export class Login {
       authenticatingUser: "Erreur lors de la connexion de l'utilisateur."
     }
   };
-
-  public readonly isPasswordVisible = signal(false);
+  private readonly authService = inject(AuthService);
+  private readonly errorHandlerService = inject(ErrorHandlerService);
+  private readonly router = inject(Router);
   private readonly loginModel = signal({ username: "", password: "" });
   public readonly loginForm = form(
     this.loginModel,

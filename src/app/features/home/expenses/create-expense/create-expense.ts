@@ -51,7 +51,9 @@ export class CreateExpense {
   public readonly isSubmitting = input(false);
   /** Emitted with the expense to create, once the form is submitted and valid. */
   public readonly expenseSubmitted = output<InsertExpensePayload>();
-
+  public readonly canCreateExpense = computed(
+    () => this.expenseForm().valid() && !this.isSubmitting()
+  );
   protected readonly labels = {
     amount: "Montant",
     amountPlaceholder: "Saisissez le montant de la dépense",
@@ -63,7 +65,6 @@ export class CreateExpense {
     labelAriaLabel: "Label",
     add: "Ajouter"
   };
-
   private readonly expenseModel = signal<ExpenseFormModel>({ amount: 0, date: null, label: "" });
   public readonly expenseForm = form(
     this.expenseModel,
@@ -90,9 +91,6 @@ export class CreateExpense {
         }
       }
     }
-  );
-  public readonly canCreateExpense = computed(
-    () => this.expenseForm().valid() && !this.isSubmitting()
   );
   public readonly filteredOptions = computed(() => {
     const label = this.expenseModel().label;
