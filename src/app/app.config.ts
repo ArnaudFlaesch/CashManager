@@ -6,9 +6,9 @@ import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogConfig } from "@angular/material/d
 import { provideRouter } from "@angular/router";
 import { provideServiceWorker, SwRegistrationOptions } from "@angular/service-worker";
 import { fr } from "date-fns/locale/fr";
-import { provideCharts, withDefaultRegisterables } from "ng2-charts";
 
 import { authInterceptor } from "@core/auth/auth-interceptor";
+
 import { routes } from "./app.routes";
 
 export const appConfig: ApplicationConfig = {
@@ -26,10 +26,6 @@ export const appConfig: ApplicationConfig = {
       useValue: Object.assign(new MatDialogConfig(), { maxWidth: "calc(100vw - 2rem)" })
     },
     provideRouter(routes),
-    // Same font as the rest of the app (Nunito Sans, see _variables.scss)
-    provideCharts(withDefaultRegisterables(), {
-      defaults: { font: { family: '"Nunito Sans", sans-serif' } }
-    }),
     provideDateFnsAdapter(),
     provideHttpClient(withInterceptors([authInterceptor])),
     provideBrowserGlobalErrorListeners()

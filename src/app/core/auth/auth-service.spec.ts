@@ -3,12 +3,13 @@ import { TestBed } from "@angular/core/testing";
 import { firstValueFrom } from "rxjs";
 
 import { environment } from "@environments/environment";
-import { Auth } from "./auth";
+
+import { AuthService } from "./auth-service";
 import { Role } from "./role";
 import { User } from "./user";
 
-describe("Auth", () => {
-  let service: Auth;
+describe("AuthService", () => {
+  let service: AuthService;
   let httpTestingController: HttpTestingController;
 
   const loginUrl = `${environment.backendUrl}/auth/login`;
@@ -35,7 +36,7 @@ describe("Auth", () => {
   /** The service reads the stored user when it is created. */
   function createService(): void {
     TestBed.configureTestingModule({ providers: [provideHttpClientTesting()] });
-    service = TestBed.inject(Auth);
+    service = TestBed.inject(AuthService);
     httpTestingController = TestBed.inject(HttpTestingController);
   }
 

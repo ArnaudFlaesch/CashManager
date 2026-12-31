@@ -1,8 +1,7 @@
-@use "variables" as *;
+@use "mixins" as *;
 
 #create-label-form {
-  gap: $space-s;
-  margin-bottom: $space-m;
+  margin-bottom: $space-md;
 
   mat-form-field {
     flex: 0 1 20rem;

@@ -1,11 +1,11 @@
-@use "variables" as *;
+@use "mixins" as *;
 
 // Global styles of the expenses of the month: the elements of the components and the theme colors
 cash-manager-expense-list-by-month,
 cash-manager-expense-list-by-month-view {
   display: flex;
   flex-direction: column;
-  gap: $space-m;
+  gap: $space-md;
 }
 
 cash-manager-expense-list-by-month-view {

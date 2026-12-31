@@ -2,9 +2,10 @@ import { HttpTestingController, provideHttpClientTesting } from "@angular/common
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { MatDialogRef } from "@angular/material/dialog";
 
-import { HttpErrorHandler } from "@core/http-error-handler";
+import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { environment } from "@environments/environment";
 import { getElement } from "@testing/dom";
+
 import { ImportConfigModal } from "./import-config-modal";
 
 describe("ImportConfigModal", () => {
@@ -61,13 +62,14 @@ describe("ImportConfigModal", () => {
     const request = httpTestingController.expectOne(importConfigUrl);
     expect((request.request.body as FormData).get("file")).toEqual(file);
     request.flush(null, { status: 204, statusText: "No Content" });
+    await fixture.whenStable();
 
     expect(dialogRef.close).toHaveBeenCalled();
   });
 
   it("Should display an error when the file cannot be imported", async () => {
     const handleErrorSpy = vi
-      .spyOn(TestBed.inject(HttpErrorHandler), "handleError")
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleError")
       .mockImplementation(() => undefined);
     await selectFile();
 
@@ -75,6 +77,7 @@ describe("ImportConfigModal", () => {
     httpTestingController
       .expectOne(importConfigUrl)
       .flush(null, { status: 500, statusText: "Server error" });
+    await fixture.whenStable();
 
     expect(handleErrorSpy).toHaveBeenCalledWith(
       expect.objectContaining({ status: 500 }),

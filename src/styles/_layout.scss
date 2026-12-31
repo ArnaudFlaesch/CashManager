@@ -1,0 +1,102 @@
+@use "mixins" as *;
+
+// Utility classes, combined in the templates (e.g. class="row items-center gap-sm").
+// Shared by Dash and CashManager: keep both copies identical.
+
+.row {
+  display: flex;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.centered {
+  @include centered;
+}
+
+.gap-xs {
+  gap: $space-xs;
+}
+
+.gap-sm {
+  gap: $space-sm;
+}
+
+.gap-md {
+  gap: $space-md;
+}
+
+.full-height {
+  height: 100%;
+}
+
+.full-size {
+  height: 100%;
+  width: 100%;
+}
+
+// Container of a loading spinner, centered in the available space
+.loading-spinner {
+  @include centered;
+
+  height: 100%;
+  margin: auto;
+}
+
+// Chart.js sizes the canvas from its container (see Chart.js "Responsive Charts")
+.chart-container {
+  position: relative;
+  min-width: 0;
+}
+
+// Text cut with an ellipsis on a single line
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Small uppercase label above or below a value
+.overline {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.muted-text {
+  @include themed {
+    color: $color-muted-text;
+  }
+}
+
+.accent-text {
+  @include themed {
+    color: $color-accent;
+  }
+}
+
+// Text and background of the accent color, for badges and highlighted elements
+.accent-soft {
+  @include themed {
+    background-color: $color-accent-soft;
+    color: $color-accent;
+  }
+}

@@ -1,15 +1,15 @@
 import { TestBed } from "@angular/core/testing";
 import { Router, UrlTree } from "@angular/router";
 
-import { Auth } from "./auth";
 import { authGuard } from "./auth-guard";
+import { AuthService } from "./auth-service";
 
 describe("authGuard", () => {
   const userHasValidToken = vi.fn<() => boolean>();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [{ provide: Auth, useValue: { userHasValidToken } }]
+      providers: [{ provide: AuthService, useValue: { userHasValidToken } }]
     });
   });
 

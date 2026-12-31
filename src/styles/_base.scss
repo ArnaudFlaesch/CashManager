@@ -1,0 +1,47 @@
+@use "sass:map";
+@use "mixins" as *;
+
+// Default styles of the elements. Shared by Dash and CashManager: keep both copies identical.
+
+html {
+  height: 100%;
+  color-scheme: light;
+}
+
+// The dark-mode class is on the body itself, so its colors are not set with the `themed` mixin
+body {
+  height: 100%;
+  margin: 0;
+  font: $font-body;
+  color: map.get($light-theme-colors, text);
+  background-color: map.get($light-theme-colors, background);
+  transition: background-color 0.2s ease;
+
+  &.dark-mode {
+    color-scheme: dark;
+    color: map.get($dark-theme-colors, text);
+    background-color: map.get($dark-theme-colors, background);
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline-offset: 2px;
+
+  @include themed {
+    outline: 2px solid $color-accent;
+  }
+}
+
+// Thin, discreet scrollbars
+* {
+  scrollbar-width: thin;
+
+  @include themed {
+    scrollbar-color: $color-border transparent;
+  }
+}

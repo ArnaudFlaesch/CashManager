@@ -5,8 +5,11 @@ import { MatIcon } from "@angular/material/icon";
 import { MatMenu, MatMenuTrigger } from "@angular/material/menu";
 import { MatTooltip } from "@angular/material/tooltip";
 
+import {
+  NotificationToDisplay,
+  NotificationType
+} from "@core/layout/header/notifications/notification";
 import { DateFormatPipe } from "@shared/date-format-pipe";
-import { NotificationToDisplay, NotificationType } from "../notification";
 
 @Component({
   selector: "cash-manager-notifications-list",
@@ -19,14 +22,12 @@ export class NotificationsList {
   public readonly unreadNotificationsForBadge = input<number>(0);
   public readonly notificationRead = output<number>();
   public readonly allNotificationsRead = output();
-
+  public readonly NotificationType = NotificationType;
   protected readonly labels = {
     notifications: "Notifications",
     markAllAsRead: "Marquer tout comme lu",
     markAsRead: "Marquer comme lu"
   };
-
-  public readonly NotificationType = NotificationType;
 
   public markNotificationAsRead(notificationId: number, event: Event): void {
     // Keeps the menu open

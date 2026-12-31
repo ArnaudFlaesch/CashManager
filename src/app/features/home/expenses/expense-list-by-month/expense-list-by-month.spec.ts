@@ -16,14 +16,15 @@ import { BaseChartDirective } from "ng2-charts";
 import { of } from "rxjs";
 import type { MockInstance } from "vitest";
 
-import { HttpErrorHandler } from "@core/http-error-handler";
+import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { environment } from "@environments/environment";
+import { CreateExpense } from "@features/home/expenses/create-expense/create-expense";
+import { Expense } from "@features/home/expenses/expense";
+import { ExpenseListByMonthView } from "@features/home/expenses/expense-list-by-month-view/expense-list-by-month-view";
+import { InsertExpensePayload } from "@features/home/expenses/insert-expense-payload";
 import { ConfirmModal } from "@shared/confirm-modal/confirm-modal";
 import { getElement, queryElement } from "@testing/dom";
-import { CreateExpense } from "../create-expense/create-expense";
-import { Expense } from "../expense";
-import { InsertExpensePayload } from "../insert-expense-payload";
-import { ExpenseListByMonthView } from "../expense-list-by-month-view/expense-list-by-month-view";
+
 import { ExpenseListByMonth } from "./expense-list-by-month";
 
 describe("ExpenseListByMonth", () => {
@@ -192,7 +193,7 @@ describe("ExpenseListByMonth", () => {
   it("Should display an error and keep the form when the expense cannot be created", async () => {
     await loadExpenses(mockedCurrentMonth, []);
     const handleErrorSpy = vi
-      .spyOn(TestBed.inject(HttpErrorHandler), "handleError")
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleError")
       .mockImplementation(() => undefined);
     const clearSpy = vi.spyOn(
       fixture.debugElement.query(By.directive(CreateExpense)).injector.get(CreateExpense),
@@ -279,9 +280,29 @@ describe("ExpenseListByMonth", () => {
     expect(displayedExpenses()).toHaveLength(3);
   });
 
+  it("Should display an error and keep the expense when it cannot be deleted", async () => {
+    await loadExpenses(mockedCurrentMonth, expenses);
+    const handleErrorSpy = vi
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleError")
+      .mockImplementation(() => undefined);
+
+    deleteExpense(1, "validate");
+    httpTestingController.expectOne(`${environment.backendUrl}/expenses/1`).flush(null, {
+      status: 500,
+      statusText: "Server error"
+    });
+    await fixture.whenStable();
+
+    expect(handleErrorSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ status: 500 }),
+      "Erreur lors de la suppression de la dépense."
+    );
+    expect(displayedExpenses()).toHaveLength(3);
+  });
+
   it("Should display an error and no expense when they cannot be loaded", async () => {
     const handleErrorSpy = vi
-      .spyOn(TestBed.inject(HttpErrorHandler), "handleError")
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleError")
       .mockImplementation(() => undefined);
     TestBed.tick();
     expectExpensesRequest(mockedCurrentMonth).flush(null, {

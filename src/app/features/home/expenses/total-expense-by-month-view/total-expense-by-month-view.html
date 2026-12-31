@@ -1,11 +1,11 @@
 <section class="card">
-  <div id="total-header" class="row">
-    <h2 id="total-title" class="card-title">
+  <div class="row wrap items-center justify-between gap-sm" id="total-header">
+    <h2 class="card-title" id="total-title">
       <mat-icon>show_chart</mat-icon>
       {{ labels.title }}
     </h2>
 
-    <div id="label-filter" class="row">
+    <div class="row items-center gap-xs" id="label-filter">
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>{{ labels.expenseLabels }}</mat-label>
         <mat-select [formField]="labelForm">
@@ -16,11 +16,11 @@
       </mat-form-field>
       @if (isOneLabelSelected()) {
         <button
-          type="button"
-          mat-icon-button
-          [matTooltip]="labels.allLabels"
-          [attr.aria-label]="labels.allLabels"
           (click)="resetSelectedLabel()"
+          [attr.aria-label]="labels.allLabels"
+          [matTooltip]="labels.allLabels"
+          mat-icon-button
+          type="button"
         >
           <mat-icon>close</mat-icon>
         </button>
@@ -29,6 +29,6 @@
   </div>
 
   <div class="chart-container">
-    <canvas baseChart [data]="totalExpensesByMonthChart()" [options]="chartOptions()" type="line"></canvas>
+    <canvas [data]="totalExpensesByMonthChart()" [options]="chartOptions()" baseChart type="line"></canvas>
   </div>
 </section>

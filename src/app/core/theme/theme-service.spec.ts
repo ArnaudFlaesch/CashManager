@@ -1,9 +1,9 @@
 import { DOCUMENT } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 
-import { Theme } from "./theme";
+import { ThemeService } from "./theme-service";
 
-describe("Theme", () => {
+describe("ThemeService", () => {
   const doc = () => TestBed.inject(DOCUMENT);
   const storage = () => {
     const window = doc().defaultView;
@@ -19,20 +19,20 @@ describe("Theme", () => {
   });
 
   it("Should use the light theme by default", () => {
-    const service = TestBed.inject(Theme);
+    const service = TestBed.inject(ThemeService);
     expect(service.isDarkMode()).toBe(false);
     expect(doc().body.classList).not.toContain("dark-mode");
   });
 
   it("Should apply the theme saved in the storage", () => {
     storage().setItem("preferredTheme", "dark");
-    const service = TestBed.inject(Theme);
+    const service = TestBed.inject(ThemeService);
     expect(service.isDarkMode()).toBe(true);
     expect(doc().body.classList).toContain("dark-mode");
   });
 
   it("Should switch between the light and dark themes", () => {
-    const service = TestBed.inject(Theme);
+    const service = TestBed.inject(ThemeService);
 
     service.selectDarkMode(true);
     expect(service.isDarkMode()).toBe(true);

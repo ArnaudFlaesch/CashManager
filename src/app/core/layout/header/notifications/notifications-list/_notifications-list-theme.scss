@@ -1,4 +1,4 @@
-@use "variables" as *;
+@use "mixins" as *;
 
 // Theme colors of the notifications, displayed in the overlay of the menu with this class
 .notifications-menu .notification-container.unread-notification.info {

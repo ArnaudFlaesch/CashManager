@@ -8,11 +8,12 @@ import { MatSlideToggleHarness } from "@angular/material/slide-toggle/testing";
 import { Router } from "@angular/router";
 
 import { Role } from "@core/auth/role";
-import { HttpErrorHandler } from "@core/http-error-handler";
+import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
+import { ImportConfigModal } from "@core/layout/header/import-config-modal/import-config-modal";
 import { environment } from "@environments/environment";
 import { queryElement } from "@testing/dom";
+
 import { Header } from "./header";
-import { ImportConfigModal } from "./import-config-modal/import-config-modal";
 
 describe("Header", () => {
   let fixture: ComponentFixture<Header>;
@@ -118,7 +119,7 @@ describe("Header", () => {
   it("Should display an error when the configuration cannot be downloaded", async () => {
     createComponent();
     const handleErrorSpy = vi
-      .spyOn(TestBed.inject(HttpErrorHandler), "handleError")
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleError")
       .mockImplementation(() => undefined);
 
     const menu = await openUserMenu();

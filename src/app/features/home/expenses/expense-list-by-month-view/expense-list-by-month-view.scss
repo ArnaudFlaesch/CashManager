@@ -1,19 +1,12 @@
-@use "variables" as *;
+@use "mixins" as *;
 
 // The element of the component and the theme colors are styled in
 // _expense-list-by-month-view-theme.scss
-#month-navigation {
-  gap: $space-xs;
-
-  #month-field {
-    width: 14rem;
-  }
+#month-field {
+  width: 14rem;
 }
 
 #expenses-layout {
-  display: flex;
-  gap: $space-m;
-
   @media (width <= $breakpoint-lg) {
     flex-direction: column;
   }
@@ -31,19 +24,17 @@
 }
 
 #month-total {
-  gap: $space-xs;
-  padding: $space-m $space-m * 1.25;
-  border-radius: $radius-l;
+  padding: $space-md $space-md * 1.25;
+  border-radius: $radius-lg;
 
+  // Larger than the overline of the other labels
   &-label {
     font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     opacity: 0.85;
   }
 
   &-value {
-    font-family: $font-display;
+    font-family: $font-family-display;
     font-size: 2.25rem;
     font-weight: 800;
     line-height: 1.1;
@@ -60,13 +51,12 @@
 
 .expense {
   &-row {
-    gap: $space-s;
-    padding: $space-s $space-xs;
+    padding: $space-sm $space-xs;
   }
 
   &-date {
     flex: 0 0 auto;
-    padding: 0.1rem $space-s;
+    padding: 0.1rem $space-sm;
     border-radius: $radius-pill;
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
@@ -79,7 +69,7 @@
 
   &-amount {
     flex: 0 0 auto;
-    font-family: $font-display;
+    font-family: $font-family-display;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }

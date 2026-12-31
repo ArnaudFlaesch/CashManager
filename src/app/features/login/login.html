@@ -1,21 +1,21 @@
-<div id="login-page" class="centered-page">
-  <div id="login-card" class="stack">
-    <a routerLink="/home" id="login-logo">
-      <img ngSrc="assets/logo.svg" width="512" height="512" priority [alt]="labels.logoAlt" />
+<div class="centered-page" id="login-page">
+  <div class="column items-center" id="login-card">
+    <a id="login-logo" routerLink="/home">
+      <img [alt]="labels.logoAlt" height="512" ngSrc="assets/logo.svg" priority width="512" />
     </a>
     <h1 id="login-page-title">{{ labels.title }}</h1>
-    <p id="login-page-subtitle" class="muted-text">{{ labels.subtitle }}</p>
+    <p class="muted-text" id="login-page-subtitle">{{ labels.subtitle }}</p>
 
-    <form id="login-form" class="stack" [formRoot]="loginForm">
+    <form [formRoot]="loginForm" class="column" id="login-form">
       <mat-form-field appearance="outline">
         <mat-label>{{ labels.usernameLabel }}</mat-label>
         <mat-icon matPrefix>person</mat-icon>
         <input
-          matInput
-          id="input-username"
-          autocomplete="username"
           [attr.aria-label]="labels.username"
           [formField]="loginForm.username"
+          autocomplete="username"
+          id="input-username"
+          matInput
         />
       </mat-form-field>
 
@@ -23,31 +23,31 @@
         <mat-label>{{ labels.passwordLabel }}</mat-label>
         <mat-icon matPrefix>lock</mat-icon>
         <input
-          matInput
-          id="input-password"
-          autocomplete="current-password"
           [attr.aria-label]="labels.password"
           [formField]="loginForm.password"
           [type]="isPasswordVisible() ? 'text' : 'password'"
+          autocomplete="current-password"
+          id="input-password"
+          matInput
         />
         <button
+          (click)="isPasswordVisible.set(!isPasswordVisible())"
+          [attr.aria-label]="isPasswordVisible() ? labels.hidePassword : labels.showPassword"
           mat-icon-button
           matSuffix
           type="button"
-          (click)="isPasswordVisible.set(!isPasswordVisible())"
-          [attr.aria-label]="isPasswordVisible() ? labels.hidePassword : labels.showPassword"
         >
           <mat-icon>{{ isPasswordVisible() ? "visibility_off" : "visibility" }}</mat-icon>
         </button>
       </mat-form-field>
 
       <button
-        mat-flat-button
-        id="login-button"
-        type="submit"
         [disabled]="loginForm().invalid() || loginForm().submitting()"
+        id="login-button"
+        mat-flat-button
+        type="submit"
       >
-        <span class="row">
+        <span class="row items-center gap-sm">
           @if (loginForm().submitting()) {
             <mat-spinner diameter="20" />
           }

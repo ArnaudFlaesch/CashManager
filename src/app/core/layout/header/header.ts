@@ -1,17 +1,14 @@
 import { NgOptimizedImage } from "@angular/common";
-import { HttpErrorResponse } from "@angular/common/http";
-import { Component, DestroyRef, inject } from "@angular/core";
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { Component, inject } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 
-import { Auth } from "@core/auth/auth";
-import { ConfigApi } from "@core/config-api";
-import { HttpErrorHandler } from "@core/http-error-handler";
-import { Theme } from "@core/theme";
-import { HeaderActions } from "./header-actions/header-actions";
-import { ImportConfigModal } from "./import-config-modal/import-config-modal";
-import { Notifications } from "./notifications/notifications";
+import { AuthService } from "@core/auth/auth-service";
+import { ConfigService } from "@core/config-service";
+import { HeaderActions } from "@core/layout/header/header-actions/header-actions";
+import { ImportConfigModal } from "@core/layout/header/import-config-modal/import-config-modal";
+import { Notifications } from "@core/layout/header/notifications/notifications";
+import { ThemeService } from "@core/theme/theme-service";
 
 @Component({
   selector: "cash-manager-header",
@@ -20,39 +17,20 @@ import { Notifications } from "./notifications/notifications";
   imports: [NgOptimizedImage, HeaderActions, Notifications]
 })
 export class Header {
-  private readonly dialog = inject(MatDialog);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly auth = inject(Auth);
-  private readonly router = inject(Router);
-  private readonly configApi = inject(ConfigApi);
-  private readonly theme = inject(Theme);
-  private readonly httpErrorHandler = inject(HttpErrorHandler);
-
   protected readonly labels = {
-    appName: "CashManager",
-    errors: {
-      exportConfiguration: "Erreur lors de l'export de la configuration."
-    }
+    appName: "CashManager"
   };
-
-  private readonly CONFIG_FILE_NAME = "cashManagerData.json";
+  private readonly dialog = inject(MatDialog);
+  private readonly authService = inject(AuthService);
+  public readonly canUserSeeNotifications = this.authService.isUserAdmin;
+  private readonly router = inject(Router);
+  private readonly configService = inject(ConfigService);
+  private readonly themeService = inject(ThemeService);
+  public readonly isDarkMode = this.themeService.isDarkMode;
   private readonly IMPORT_CONFIG_MODAL_WIDTH = "640px";
 
-  public readonly isDarkMode = this.theme.isDarkMode;
-  public readonly canUserSeeNotifications = this.auth.isUserAdmin;
-
   public downloadConfig(): void {
-    this.configApi
-      .exportConfig()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (config) => {
-          this.downloadFile(config, this.CONFIG_FILE_NAME);
-        },
-        error: (error: HttpErrorResponse) => {
-          this.httpErrorHandler.handleError(error, this.labels.errors.exportConfiguration);
-        }
-      });
+    void this.configService.downloadConfig();
   }
 
   public openImportConfigModal(): void {
@@ -60,21 +38,11 @@ export class Header {
   }
 
   public toggleTheme(isToggleChecked: boolean): void {
-    this.theme.selectDarkMode(isToggleChecked);
+    this.themeService.selectDarkMode(isToggleChecked);
   }
 
   public async logout(): Promise<void> {
-    this.auth.logout();
+    this.authService.logout();
     await this.router.navigate(["login"]);
-  }
-
-  /** Saves the file on the user's computer, through a temporary link to its content. */
-  private downloadFile(file: Blob, fileName: string): void {
-    const url = URL.createObjectURL(file);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = fileName;
-    link.click();
-    URL.revokeObjectURL(url);
   }
 }

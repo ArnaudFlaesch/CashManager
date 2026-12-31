@@ -1,16 +1,16 @@
-<div id="brand" class="row">
-  <img ngSrc="assets/logo.svg" width="512" height="512" priority alt="" id="brand-logo" />
-  <span id="brand-name" class="ellipsis">{{ labels.appName }}</span>
+<div class="row items-center gap-sm" id="brand">
+  <img alt="" height="512" id="brand-logo" ngSrc="assets/logo.svg" priority width="512" />
+  <span class="ellipsis" id="brand-name">{{ labels.appName }}</span>
 </div>
 
 <cash-manager-header-actions
-  id="header-actions"
-  class="row"
-  [isDarkMode]="isDarkMode()"
-  (darkModeToggled)="toggleTheme($event)"
   (configDownloadRequested)="downloadConfig()"
   (configImportRequested)="openImportConfigModal()"
+  (darkModeToggled)="toggleTheme($event)"
   (logoutRequested)="logout()"
+  [isDarkMode]="isDarkMode()"
+  class="row items-center"
+  id="header-actions"
 >
   @if (canUserSeeNotifications()) {
     <cash-manager-notifications />

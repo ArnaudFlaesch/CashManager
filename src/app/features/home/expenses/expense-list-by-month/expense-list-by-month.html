@@ -1,9 +1,9 @@
 <cash-manager-expense-list-by-month-view
-  [expenses]="expenses.value()"
-  [expenseLabels]="expenseLabels()"
-  [isDarkMode]="isDarkMode()"
-  [(selectedMonth)]="selectedMonth"
   (expenseDeletionRequested)="openDeleteExpenseModal($event)"
+  [(selectedMonth)]="selectedMonth"
+  [expenseLabels]="expenseLabels()"
+  [expenses]="expenses()"
+  [isDarkMode]="isDarkMode()"
 />
 
 <section class="card">
@@ -12,8 +12,8 @@
     {{ labels.newExpense }}
   </h2>
   <cash-manager-create-expense
+    (expenseSubmitted)="addExpense($event)"
     [expenseLabels]="expenseLabels()"
     [isSubmitting]="isCreatingExpense()"
-    (expenseSubmitted)="addExpense($event)"
   />
 </section>

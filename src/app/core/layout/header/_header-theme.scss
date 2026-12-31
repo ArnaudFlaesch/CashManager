@@ -1,5 +1,5 @@
 @use "sass:color";
-@use "variables" as *;
+@use "mixins" as *;
 
 // Global styles of the header: its element (sticky bar) and its theme colors
 cash-manager-header {
@@ -9,13 +9,13 @@ cash-manager-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: $space-s;
-  padding: $space-s $space-m;
+  gap: $space-sm;
+  padding: $space-sm $space-md;
   backdrop-filter: blur(12px);
 
   // Same top bar as Dash
   @media (width <= $breakpoint-sm) {
-    padding: $space-s;
+    padding: $space-sm;
   }
 
   @include themed {

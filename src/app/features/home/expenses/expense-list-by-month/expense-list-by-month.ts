@@ -1,32 +1,26 @@
-import { HttpErrorResponse } from "@angular/common/http";
-import { Component, computed, DestroyRef, inject, input, signal, viewChild } from "@angular/core";
-import { rxResource, takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { Component, DestroyRef, inject, input, viewChild } from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { MatDialog } from "@angular/material/dialog";
 import { MatIcon } from "@angular/material/icon";
-import { endOfMonth, startOfMonth } from "date-fns";
-import { switchMap } from "rxjs";
 
-import { HttpErrorHandler } from "@core/http-error-handler";
-import { Theme } from "@core/theme";
+import { ThemeService } from "@core/theme/theme-service";
+import { CreateExpense } from "@features/home/expenses/create-expense/create-expense";
+import { ExpenseListByMonthView } from "@features/home/expenses/expense-list-by-month-view/expense-list-by-month-view";
+import { ExpenseService } from "@features/home/expenses/expense-service";
+import { InsertExpensePayload } from "@features/home/expenses/insert-expense-payload";
 import { Label } from "@features/home/labels/label";
 import { confirmWithModal } from "@shared/confirm-modal/confirm-modal";
 import { ConfirmModalData } from "@shared/confirm-modal/confirm-modal-data";
-import { CreateExpense } from "../create-expense/create-expense";
-import { Expense } from "../expense";
-import { ExpenseApi } from "../expense-api";
-import { ExpenseListByMonthView } from "../expense-list-by-month-view/expense-list-by-month-view";
-import { InsertExpensePayload } from "../insert-expense-payload";
 
 @Component({
   selector: "cash-manager-expense-list-by-month",
   templateUrl: "./expense-list-by-month.html",
-  imports: [MatIcon, ExpenseListByMonthView, CreateExpense]
+  imports: [MatIcon, ExpenseListByMonthView, CreateExpense],
+  providers: [ExpenseService]
 })
 export class ExpenseListByMonth {
   private readonly dialog = inject(MatDialog);
-  private readonly expenseApi = inject(ExpenseApi);
-  private readonly httpErrorHandler = inject(HttpErrorHandler);
-  private readonly theme = inject(Theme);
+  private readonly expenseService = inject(ExpenseService);
   private readonly destroyRef = inject(DestroyRef);
 
   public readonly expenseLabels = input<Label[]>([]);
@@ -36,59 +30,26 @@ export class ExpenseListByMonth {
     deleteExpenseDialog: {
       title: "Suppression d'une dépense",
       message: "Êtes-vous sûr de vouloir supprimer cette dépense ?"
-    } satisfies ConfirmModalData,
-    errors: {
-      creatingExpense: "Erreur lors de l'ajout de la dépense.",
-      gettingExpenses: "Erreur lors de la récupération des dépenses."
-    }
+    } satisfies ConfirmModalData
   };
 
   private readonly createExpenseForm = viewChild(CreateExpense);
 
-  public readonly selectedMonth = signal(startOfMonth(new Date()));
-  // The month typed in the datepicker may be any day of the month
-  private readonly month = computed(() => startOfMonth(this.selectedMonth()), {
-    equal: (monthA, monthB) => monthA.getTime() === monthB.getTime()
-  });
-  public readonly expenses = rxResource({
-    params: () => this.month(),
-    stream: ({ params: month }) =>
-      this.expenseApi
-        .getExpensesAtMonth(month, endOfMonth(month))
-        .pipe(this.httpErrorHandler.catchError<Expense[]>(this.labels.errors.gettingExpenses, [])),
-    defaultValue: []
-  });
-  public readonly isCreatingExpense = signal(false);
-  public readonly isDarkMode = this.theme.isDarkMode;
+  public readonly selectedMonth = this.expenseService.selectedMonth;
+  public readonly expenses = this.expenseService.expenses;
+  public readonly isCreatingExpense = this.expenseService.isCreatingExpense;
+  public readonly isDarkMode = inject(ThemeService).isDarkMode;
 
-  public addExpense(newExpense: InsertExpensePayload): void {
-    this.isCreatingExpense.set(true);
-    this.expenseApi
-      .addExpense(newExpense)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (createdExpense) => {
-          this.expenses.value.update((expenses) => [...expenses, createdExpense]);
-          this.createExpenseForm()?.clearAmountAndLabel();
-          this.isCreatingExpense.set(false);
-        },
-        error: (error: HttpErrorResponse) => {
-          this.isCreatingExpense.set(false);
-          this.httpErrorHandler.handleError(error, this.labels.errors.creatingExpense);
-        }
-      });
+  public async addExpense(newExpense: InsertExpensePayload): Promise<void> {
+    if (await this.expenseService.addExpense(newExpense)) {
+      // The date is kept for the next expense
+      this.createExpenseForm()?.clearAmountAndLabel();
+    }
   }
 
   public openDeleteExpenseModal(expenseId: number): void {
     confirmWithModal(this.dialog, this.labels.deleteExpenseDialog)
-      .pipe(
-        switchMap(() => this.expenseApi.deleteExpense(expenseId)),
-        takeUntilDestroyed(this.destroyRef)
-      )
-      .subscribe(() => {
-        this.expenses.value.update((expenses) =>
-          expenses.filter((expense) => expense.id !== expenseId)
-        );
-      });
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => void this.expenseService.deleteExpense(expenseId));
   }
 }

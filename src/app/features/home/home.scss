@@ -1,24 +1,24 @@
-@use "variables" as *;
+@use "mixins" as *;
 
-// The element of the component and the theme colors are styled in _home.theme.scss
+// The element of the component and the theme colors are styled in _home-theme.scss
 #page-content {
   max-width: 1400px;
   margin: 0 auto;
-  padding: $space-s $space-m $space-l;
+  padding: $space-sm $space-md $space-lg;
 
   @media (width <= $breakpoint-sm) {
-    padding-inline: $space-s;
+    padding-inline: $space-sm;
   }
 }
 
 .tab {
   // Room is kept around the content for the shadows of the cards
   &-content {
-    margin: $space-s 2px $space-m;
+    margin: $space-sm 2px $space-md;
   }
 
   &-icon {
-    margin-right: $space-s;
+    margin-right: $space-sm;
   }
 
   // Only the icons of the tabs are kept on phones

@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import { Observable } from "rxjs";
 
 import { environment } from "@environments/environment";
+
 import { Expense } from "./expense";
 import { InsertExpensePayload } from "./insert-expense-payload";
 import { MonthlyExpenseTotal } from "./monthly-expense-total";

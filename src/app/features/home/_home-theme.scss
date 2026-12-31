@@ -1,5 +1,5 @@
 @use "@angular/material" as mat;
-@use "variables" as *;
+@use "mixins" as *;
 
 // Global styles of the home page: its element and its theme colors
 cash-manager-home {
@@ -23,7 +23,7 @@ cash-manager-home {
         active-indicator-height: 0,
         divider-height: 0,
         container-height: 2.5rem,
-        label-text-font: $font-display,
+        label-text-font: $font-family-display,
         label-text-weight: 700
       )
     );
@@ -43,8 +43,7 @@ cash-manager-home {
     .mat-mdc-tab {
       overflow: hidden;
       border-radius: $radius-pill;
-
-      @include transition(background-color 0.15s ease);
+      transition: background-color 0.15s ease;
     }
 
     @include themed {

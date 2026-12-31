@@ -1,6 +1,6 @@
 @use "sass:color";
 @use "sass:map";
-@use "variables" as *;
+@use "mixins" as *;
 
 // Theme colors of the login page
 #login-page {

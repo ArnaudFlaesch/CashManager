@@ -8,6 +8,7 @@ import { BaseChartDirective } from "ng2-charts";
 
 import { NO_LABEL_ID_SELECTED } from "@features/home/labels/label";
 import { getElement, queryElement } from "@testing/dom";
+
 import { TotalExpenseByMonthView } from "./total-expense-by-month-view";
 
 describe("TotalExpenseByMonthView", () => {

@@ -1,17 +1,17 @@
 <h1 mat-dialog-title>{{ labels.title }}</h1>
 <mat-dialog-content>
   <input
-    type="file"
-    id="file"
-    name="file"
-    [attr.aria-label]="labels.selectFile"
     #fileInput
     (change)="selectFile(fileInput)"
+    [attr.aria-label]="labels.selectFile"
+    id="file"
+    name="file"
+    type="file"
   />
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button type="button" mat-button id="close-import-config-modal" mat-dialog-close>{{ labels.cancel }}</button>
-  <button type="button" mat-flat-button id="upload-file-button" [disabled]="!fileToUpload()" (click)="upload()">
+  <button id="close-import-config-modal" mat-button mat-dialog-close type="button">{{ labels.cancel }}</button>
+  <button (click)="upload()" [disabled]="!fileToUpload()" id="upload-file-button" mat-flat-button type="button">
     {{ labels.import }}
   </button>
 </mat-dialog-actions>

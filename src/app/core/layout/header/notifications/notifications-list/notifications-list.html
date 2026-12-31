@@ -1,17 +1,17 @@
 <button
-  type="button"
-  id="display-notifications-button"
-  [matTooltip]="labels.notifications"
   [attr.aria-label]="labels.notifications"
-  mat-icon-button
   [matMenuTriggerFor]="notificationsMenu"
+  [matTooltip]="labels.notifications"
+  id="display-notifications-button"
+  mat-icon-button
+  type="button"
 >
   <mat-icon
-    [matBadge]="unreadNotificationsForBadge()"
     [matBadgeHidden]="!unreadNotificationsForBadge()"
-    matBadgeSize="small"
+    [matBadge]="unreadNotificationsForBadge()"
     [title]="labels.notifications"
     aria-hidden="false"
+    matBadgeSize="small"
   >
     notifications
   </mat-icon>
@@ -20,11 +20,11 @@
 <mat-menu #notificationsMenu="matMenu" class="notifications-menu">
   @if (unreadNotificationsForBadge()) {
     <button
-      type="button"
-      id="mark-all-notifications-as-read-button"
-      [matTooltip]="labels.markAllAsRead"
       (click)="markAllNotificationsAsRead($event)"
+      [matTooltip]="labels.markAllAsRead"
+      id="mark-all-notifications-as-read-button"
       mat-icon-button
+      type="button"
     >
       <mat-icon>check</mat-icon>
     </button>
@@ -32,10 +32,10 @@
 
   @for (notification of notificationsList(); track notification.id) {
     <div
-      class="notification-container row"
-      [class.unread-notification]="!notification.isRead"
       [class.info]="notification.notificationType === NotificationType.INFO"
+      [class.unread-notification]="!notification.isRead"
       [class.warn]="notification.notificationType === NotificationType.WARN"
+      class="notification-container row items-center gap-sm"
     >
       <span class="notification-message">{{ notification.message }}</span>
       <span [matTooltip]="notification.notificationDate | dateFormat: 'short'" class="notification-date">
@@ -44,12 +44,12 @@
       <mat-icon class="notification-type-icon">{{ notification.notificationTypeToDisplay }}</mat-icon>
       @if (!notification.isRead) {
         <button
-          type="button"
-          class="mark-notification-as-read-button"
-          [matTooltip]="labels.markAsRead"
-          [attr.aria-label]="labels.markAsRead"
           (click)="markNotificationAsRead(notification.id, $event)"
+          [attr.aria-label]="labels.markAsRead"
+          [matTooltip]="labels.markAsRead"
+          class="mark-notification-as-read-button"
           mat-icon-button
+          type="button"
         >
           <mat-icon>check</mat-icon>
         </button>

@@ -5,11 +5,12 @@ import { MatSelectHarness } from "@angular/material/select/testing";
 import { By } from "@angular/platform-browser";
 import { BaseChartDirective } from "ng2-charts";
 
-import { HttpErrorHandler } from "@core/http-error-handler";
+import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { environment } from "@environments/environment";
+import { MonthlyExpenseTotal } from "@features/home/expenses/monthly-expense-total";
 import { Label } from "@features/home/labels/label";
 import { getElement, queryElement } from "@testing/dom";
-import { MonthlyExpenseTotal } from "../monthly-expense-total";
+
 import { TotalExpenseByMonth } from "./total-expense-by-month";
 
 describe("TotalExpenseByMonth", () => {
@@ -122,7 +123,7 @@ describe("TotalExpenseByMonth", () => {
 
   it("Should display an error and an empty chart when the totals cannot be loaded", async () => {
     const handleErrorSpy = vi
-      .spyOn(TestBed.inject(HttpErrorHandler), "handleError")
+      .spyOn(TestBed.inject(ErrorHandlerService), "handleError")
       .mockImplementation(() => undefined);
     TestBed.tick();
     httpTestingController

@@ -1,7 +1,10 @@
 @use "sass:map";
 @use "@angular/material" as mat;
-@use "variables" as *;
+@use "mixins" as *;
 @use "theme-colors";
+@use "base";
+@use "layout";
+@use "components";
 
 // Global styles of the components: their element and their theme colors
 @use "app/core/layout/header/header-theme";
@@ -12,13 +15,9 @@
 @use "app/features/home/labels/label-list/label-list-theme";
 @use "app/features/login/login-theme";
 
-// Theme
-
+// Material 3 theme, with the palettes and the fonts of CashManager. Its light-dark() colors follow
+// the color-scheme set in _base.scss, which also sets the colors of the body itself
 html {
-  height: 100%;
-  color-scheme: light;
-
-  // Same palettes and fonts as the rest of the app (see _variables.scss)
   @include mat.theme(
     (
       color: (
@@ -27,7 +26,7 @@ html {
       ),
       typography: (
         plain-family: $font-family-body,
-        brand-family: $font-display
+        brand-family: $font-family-display
       ),
       density: 0
     )
@@ -43,165 +42,4 @@ html {
         )
     )
   );
-}
-
-// The dark-mode class is on the body itself, so its colors are not set with the `themed` mixin
-body {
-  height: 100%;
-  margin: 0;
-  font: $font-body;
-  color: map.get($light-theme-colors, text);
-  background-color: map.get($light-theme-colors, background);
-
-  @include transition(background-color 0.2s ease);
-
-  &.dark-mode {
-    color-scheme: dark;
-    color: map.get($dark-theme-colors, text);
-    background-color: map.get($dark-theme-colors, background);
-
-    @include mat.theme(
-      (
-        color: (
-          primary: theme-colors.$primary-palette,
-          tertiary: theme-colors.$tertiary-palette
-        )
-      )
-    );
-  }
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-:focus-visible {
-  outline-offset: 2px;
-
-  @include themed {
-    outline: 2px solid $color-accent;
-  }
-}
-
-// Thin, discreet scrollbars
-* {
-  scrollbar-width: thin;
-
-  @include themed {
-    scrollbar-color: $color-border transparent;
-  }
-}
-
-// Layout helpers, their gap and columns are overridden in the components when needed
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: $space-s;
-}
-
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: $space-s;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-m;
-}
-
-// Page with a single card centered on the screen
-.centered-page {
-  display: grid;
-  place-items: center;
-  min-height: 100dvh;
-  padding: $space-m;
-  box-sizing: border-box;
-}
-
-// Raised surface containing a section of a page, with an optional title. Soft and borderless,
-// unlike the bordered widgets of Dash
-.card {
-  padding: $space-l * 0.75;
-  border-radius: $radius-l;
-  box-sizing: border-box;
-
-  @include themed {
-    background-color: $color-surface;
-    box-shadow: $shadow;
-  }
-}
-
-// Title with its icon in a round badge
-.card-title {
-  display: flex;
-  align-items: center;
-  gap: $space-s;
-  margin: 0 0 $space-m;
-  font-family: $font-display;
-  font-size: 1.125rem;
-  font-weight: 800;
-
-  mat-icon {
-    @include icon-size(1.25rem);
-
-    flex: 0 0 auto;
-    padding: $space-s * 0.75;
-    border-radius: $radius-pill;
-
-    @include themed {
-      background-color: $color-accent-soft;
-      color: $color-accent;
-    }
-  }
-}
-
-// Text cut with an ellipsis on a single line
-.ellipsis {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.muted-text {
-  @include themed {
-    color: $color-muted-text;
-  }
-}
-
-.accent-text {
-  @include themed {
-    color: $color-accent;
-  }
-}
-
-// Message displayed in place of an empty list or chart
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $space-s;
-  padding: $space-l $space-m;
-  text-align: center;
-
-  @include themed {
-    color: $color-muted-text;
-  }
-
-  > mat-icon {
-    @include icon-size(2.5rem);
-
-    @include themed {
-      color: $color-border;
-    }
-  }
-}
-
-// Chart.js sizes the canvas from its container (see Chart.js "Responsive Charts").
-.chart-container {
-  position: relative;
-  min-width: 0;
 }

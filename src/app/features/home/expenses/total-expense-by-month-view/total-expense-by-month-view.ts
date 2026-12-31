@@ -11,9 +11,9 @@ import { format, parseISO } from "date-fns";
 import { fr } from "date-fns/locale/fr";
 import { BaseChartDirective } from "ng2-charts";
 
+import { MonthlyExpenseTotal } from "@features/home/expenses/monthly-expense-total";
 import { Label, NO_LABEL_ID_SELECTED } from "@features/home/labels/label";
 import { getAccentColor, getChartOptions, getNeutralColor } from "@shared/chart-options";
-import { MonthlyExpenseTotal } from "../monthly-expense-total";
 
 @Component({
   selector: "cash-manager-total-expense-by-month-view",
@@ -37,7 +37,11 @@ export class TotalExpenseByMonthView {
   public readonly isDarkMode = input(false);
   /** Label whose totals are displayed, NO_LABEL_ID_SELECTED for the totals of all the labels. */
   public readonly selectedLabelId = model.required<number>();
-
+  public readonly labelForm = form(this.selectedLabelId);
+  public readonly isOneLabelSelected = computed(
+    () => this.selectedLabelId() !== NO_LABEL_ID_SELECTED
+  );
+  public readonly chartOptions = computed(() => getChartOptions(this.isDarkMode()));
   protected readonly labels = {
     title: "Total des dépenses par mois",
     expenseLabels: "Étiquettes",
@@ -47,14 +51,7 @@ export class TotalExpenseByMonthView {
       average: "Moyenne"
     }
   };
-
   private readonly CHART_DATE_FORMAT = "MMMM yyyy";
-
-  public readonly labelForm = form(this.selectedLabelId);
-  public readonly isOneLabelSelected = computed(
-    () => this.selectedLabelId() !== NO_LABEL_ID_SELECTED
-  );
-  public readonly chartOptions = computed(() => getChartOptions(this.isDarkMode()));
   public readonly totalExpensesByMonthChart = computed<ChartData<"line">>(() => {
     const chartData = this.totalExpensesByMonth().toSorted(
       (dataA, dataB) => parseISO(dataA.date).getTime() - parseISO(dataB.date).getTime()

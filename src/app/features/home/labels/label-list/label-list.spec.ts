@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
+import { Label } from "@features/home/labels/label";
 import { getElement, queryElement } from "@testing/dom";
-import { Label } from "../label";
+
 import { LabelList } from "./label-list";
 
 describe("LabelList", () => {
