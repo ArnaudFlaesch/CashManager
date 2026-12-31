@@ -6,3 +6,4 @@ coverage/
 cypress/reports/
 cypress/results/
 dist/
+bundle-stats/

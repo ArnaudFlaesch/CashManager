@@ -15,6 +15,7 @@ export default defineConfig([
     "coverage/",
     "cypress/reports/",
     "cypress/results/",
+    "bundle-stats/",
     "dist/"
   ]),
 
