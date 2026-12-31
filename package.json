@@ -50,7 +50,7 @@
     "@angular/compiler-cli": "22.3.4",
     "@eslint/js": "10.0.1",
     "@vitest/coverage-v8": "5.1.2",
-    "@vitest/eslint-plugin": "1.6.29",
+    "@vitest/eslint-plugin": "1.6.30",
     "angular-eslint": "22.9.0",
     "cypress": "16.7.0",
     "esbuild-visualizer": "0.7.0",
