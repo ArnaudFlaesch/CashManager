@@ -2,8 +2,9 @@ package-lock.json
 styleLintReport.json
 tests-report.json
 .angular/
+bundle-stats/
 coverage/
 cypress/reports/
 cypress/results/
 dist/
-bundle-stats/
+documentation/

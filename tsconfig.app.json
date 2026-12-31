@@ -5,5 +5,10 @@
     "types": []
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/**/*.spec.ts", "src/test-setup.ts", "src/testing/**"]
+  "exclude": [
+    "src/**/*.spec.ts",
+    "src/**/*-fixtures.ts",
+    "src/test-setup.ts",
+    "src/testing/**"
+  ]
 }

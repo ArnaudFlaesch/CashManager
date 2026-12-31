@@ -1,4 +1,5 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "assignees": ["ArnaudFlaesch"],
   "packageRules": [
@@ -15,5 +16,5 @@
       "matchPackageNames": ["/^stylelint/"]
     }
   ],
-  "schedule": ["at 2:00 pm on Fri"]
+  "schedule": ["on wednesday and friday at 2:00 pm"]
 }

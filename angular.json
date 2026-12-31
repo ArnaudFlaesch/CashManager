@@ -96,6 +96,7 @@
             "coverageReporters": ["lcov", "text-summary"],
             "coverageExclude": [
               "**/*.spec.ts",
+              "**/*-fixtures.ts",
               "src/environments/**",
               "src/testing/**"
             ]
