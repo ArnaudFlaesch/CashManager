@@ -7,7 +7,7 @@ import { environment } from "@environments/environment";
 import { Page } from "@shared/page";
 import { getElement, queryElement } from "@testing/dom";
 
-import { AppNotification, NotificationType } from "./notification";
+import { AppNotification, NotificationType } from "./app-notification";
 import { Notifications } from "./notifications";
 
 describe("Notifications", () => {
@@ -115,14 +115,17 @@ describe("Notifications", () => {
     ).toEqual(["warning", "info", "info"]);
   });
 
-  it("Should mark all notifications as read", async () => {
+  it("Should mark all the unread notifications as read", async () => {
     await loadNotifications();
     await openMenu();
 
     clickInMenu("#mark-all-notifications-as-read-button");
     const request = httpTestingController.expectOne(markAsReadUrl);
-    expect(request.request.body).toEqual({ notificationIds: [1, 2, 3] });
-    request.flush(notificationsData.content.map((notif) => ({ ...notif, isRead: true })));
+    // The read notification is not sent again
+    expect(request.request.body).toEqual({ notificationIds: [1, 2] });
+    request.flush(
+      notificationsData.content.slice(0, 2).map((notif) => ({ ...notif, isRead: true }))
+    );
     await fixture.whenStable();
 
     expect(unreadBadge()).toBeNull();

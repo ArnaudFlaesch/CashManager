@@ -8,7 +8,7 @@ import { MatTooltip } from "@angular/material/tooltip";
 import {
   NotificationToDisplay,
   NotificationType
-} from "@core/layout/header/notifications/notification";
+} from "@core/layout/header/notifications/app-notification";
 import { DateFormatPipe } from "@shared/date-format-pipe";
 
 @Component({

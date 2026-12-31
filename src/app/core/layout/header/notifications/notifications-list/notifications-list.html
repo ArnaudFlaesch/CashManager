@@ -21,6 +21,7 @@
   @if (unreadNotificationsForBadge()) {
     <button
       (click)="markAllNotificationsAsRead($event)"
+      [attr.aria-label]="labels.markAllAsRead"
       [matTooltip]="labels.markAllAsRead"
       id="mark-all-notifications-as-read-button"
       mat-icon-button

@@ -5,7 +5,7 @@ import { firstValueFrom } from "rxjs";
 import { environment } from "@environments/environment";
 import { Page } from "@shared/page";
 
-import { AppNotification, NotificationType } from "./notification";
+import { AppNotification, NotificationType } from "./app-notification";
 import { NotificationApi } from "./notification-api";
 
 describe("NotificationApi", () => {

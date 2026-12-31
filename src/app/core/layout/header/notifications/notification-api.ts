@@ -5,7 +5,7 @@ import { Observable } from "rxjs";
 import { environment } from "@environments/environment";
 import { Page } from "@shared/page";
 
-import { AppNotification } from "./notification";
+import { AppNotification } from "./app-notification";
 
 @Service()
 export class NotificationApi {
