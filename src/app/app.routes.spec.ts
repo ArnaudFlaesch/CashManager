@@ -1,7 +1,7 @@
 import { Route } from "@angular/router";
 
 import { ErrorPage } from "@features/error/error-page";
-import { Home } from "@features/home/home";
+import { homeRoutes } from "@features/home/home.routes";
 import { Login } from "@features/login/login";
 
 import { routes } from "./app.routes";
@@ -11,9 +11,9 @@ describe("Routes", () => {
     return routes.find((route) => route.path === path);
   }
 
-  it("Should lazy load the component of each page", async () => {
+  it("Should lazy load each page", async () => {
     expect(await findRoute("login")?.loadComponent?.()).toEqual(Login);
-    expect(await findRoute("home")?.loadComponent?.()).toEqual(Home);
+    expect(await findRoute("home")?.loadChildren?.()).toEqual(homeRoutes);
     expect(await findRoute("error")?.loadComponent?.()).toEqual(ErrorPage);
   });
 

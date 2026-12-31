@@ -9,7 +9,7 @@ export const routes: Routes = [
   },
   {
     path: "home",
-    loadComponent: () => import("@features/home/home").then((m) => m.Home),
+    loadChildren: () => import("@features/home/home.routes").then((m) => m.homeRoutes),
     canActivate: [authGuard]
   },
   {
