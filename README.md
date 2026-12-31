@@ -129,7 +129,10 @@ Celles des classes **XxxService** passent par le `HttpTestingController`
 d'Angular et testent les données et les erreurs sans afficher de composant.
 
 Les fonctions communes aux specs (fournisseurs de test, recherche d'éléments du
-DOM) sont dans **src/testing**, importées avec l'alias `@testing`.
+DOM, résultat des modales) sont dans **src/testing**, importées avec l'alias
+`@testing`, comme dans Dash. Les ressources (`rxResource`) ne reçoivent une
+réponse simulée qu'après la tâche en cours : les specs l'attendent avec
+`nextMacrotask()` (**src/testing/next-macrotask.ts**).
 
 ## Démarrage
 

@@ -14,18 +14,20 @@ export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly currentUser = signal<User | null>(this.readStoredUser());
   public readonly isUserAdmin = computed(
-    () => this.currentUser()?.roles.includes(Role.ROLE_ADMIN) ?? false
+    () => this.currentUser()?.roles?.includes(Role.ROLE_ADMIN) ?? false
   );
 
+  /** Saves the logged in user, fails when the backend returns no token (the user couldn't use the app). */
   public login(username: string, password: string): Observable<User> {
     return this.http
       .post<User>(`${environment.backendUrl}/auth/login`, { username, password })
       .pipe(
         tap((user) => {
-          if (user.accessToken) {
-            localStorage.setItem(this.USER_STORAGE_KEY, JSON.stringify(user));
-            this.currentUser.set(user);
+          if (!user.accessToken) {
+            throw new Error("No access token received");
           }
+          localStorage.setItem(this.USER_STORAGE_KEY, JSON.stringify(user));
+          this.currentUser.set(user);
         })
       );
   }
@@ -37,7 +39,7 @@ export class AuthService {
 
   /** Token of the logged in user, read from the storage as it can be removed outside of this service. */
   public getAccessToken(): string | undefined {
-    return this.readStoredUser()?.accessToken;
+    return this.readStoredUser()?.accessToken || undefined;
   }
 
   public userHasValidToken(): boolean {

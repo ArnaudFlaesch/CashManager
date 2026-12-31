@@ -8,12 +8,11 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { provideDateFnsAdapter } from "@angular/material-date-fns-adapter";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDatepickerInputHarness } from "@angular/material/datepicker/testing";
-import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import { MatDialog } from "@angular/material/dialog";
 import { By } from "@angular/platform-browser";
 import { endOfMonth, format, startOfMonth, subMonths } from "date-fns";
 import { fr } from "date-fns/locale/fr";
 import { BaseChartDirective } from "ng2-charts";
-import { of } from "rxjs";
 import type { MockInstance } from "vitest";
 
 import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
@@ -23,6 +22,7 @@ import { Expense } from "@features/home/expenses/expense";
 import { ExpenseListByMonthView } from "@features/home/expenses/expense-list-by-month-view/expense-list-by-month-view";
 import { InsertExpensePayload } from "@features/home/expenses/insert-expense-payload";
 import { ConfirmModal } from "@shared/confirm-modal/confirm-modal";
+import { mockDialogResult } from "@testing/dialog";
 import { getElement, queryElement } from "@testing/dom";
 
 import { ExpenseListByMonth } from "./expense-list-by-month";
@@ -238,9 +238,7 @@ describe("ExpenseListByMonth", () => {
    * The delete button is not displayed yet, so the output of the view is emitted directly.
    */
   function deleteExpense(expenseId: number, modalResult: string): MockInstance<MatDialog["open"]> {
-    const dialogRef = Object.create(MatDialogRef.prototype) as MatDialogRef<unknown>;
-    vi.spyOn(dialogRef, "afterClosed").mockReturnValue(of(modalResult));
-    const openSpy = vi.spyOn(TestBed.inject(MatDialog), "open").mockReturnValue(dialogRef);
+    const openSpy = mockDialogResult(modalResult);
     fixture.debugElement
       .query(By.directive(ExpenseListByMonthView))
       .injector.get(ExpenseListByMonthView)

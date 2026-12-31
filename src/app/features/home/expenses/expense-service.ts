@@ -5,7 +5,6 @@ import { endOfMonth, startOfMonth } from "date-fns";
 import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { settleRequest } from "@shared/http/settle-request";
 
-import { Expense } from "./expense";
 import { ExpenseApi } from "./expense-api";
 import { InsertExpensePayload } from "./insert-expense-payload";
 
@@ -29,9 +28,7 @@ export class ExpenseService {
     stream: ({ params: month }) =>
       this.expenseApi
         .getExpensesAtMonth(month, endOfMonth(month))
-        .pipe(
-          this.errorHandlerService.catchError<Expense[]>(this.ERROR_MESSAGES.gettingExpenses, [])
-        ),
+        .pipe(this.errorHandlerService.catchError(this.ERROR_MESSAGES.gettingExpenses, [])),
     defaultValue: []
   });
   public readonly expenses = this.expensesResource.value.asReadonly();

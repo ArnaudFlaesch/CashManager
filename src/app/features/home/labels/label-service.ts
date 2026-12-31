@@ -4,7 +4,6 @@ import { rxResource } from "@angular/core/rxjs-interop";
 import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { settleRequest } from "@shared/http/settle-request";
 
-import { Label } from "./label";
 import { LabelApi } from "./label-api";
 
 /** Labels of the user: loaded with the component providing the store, then kept up to date. */
@@ -23,7 +22,7 @@ export class LabelService {
     stream: () =>
       this.labelApi
         .getLabels()
-        .pipe(this.errorHandlerService.catchError<Label[]>(this.ERROR_MESSAGES.gettingLabels, [])),
+        .pipe(this.errorHandlerService.catchError(this.ERROR_MESSAGES.gettingLabels, [])),
     defaultValue: []
   });
   public readonly expenseLabels = this.labelsResource.value.asReadonly();

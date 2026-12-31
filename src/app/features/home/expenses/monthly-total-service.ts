@@ -5,7 +5,6 @@ import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { NO_LABEL_ID_SELECTED } from "@features/home/labels/label";
 
 import { ExpenseApi } from "./expense-api";
-import { MonthlyExpenseTotal } from "./monthly-expense-total";
 
 /** Total of the expenses of each month, of every label or of the selected one. */
 @Service({ autoProvided: false })
@@ -22,12 +21,7 @@ export class MonthlyTotalService {
       (labelId === NO_LABEL_ID_SELECTED
         ? this.expenseApi.getTotalExpensesByMonth()
         : this.expenseApi.getTotalExpensesByMonthByLabelId(labelId)
-      ).pipe(
-        this.errorHandlerService.catchError<MonthlyExpenseTotal[]>(
-          this.ERROR_GETTING_TOTAL_EXPENSES,
-          []
-        )
-      ),
+      ).pipe(this.errorHandlerService.catchError(this.ERROR_GETTING_TOTAL_EXPENSES, [])),
     defaultValue: []
   });
 

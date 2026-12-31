@@ -1,5 +1,10 @@
 import { provideHttpClient, withInterceptors } from "@angular/common/http";
-import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from "@angular/core";
+import {
+  ApplicationConfig,
+  isDevMode,
+  LOCALE_ID,
+  provideBrowserGlobalErrorListeners
+} from "@angular/core";
 import { provideDateFnsAdapter } from "@angular/material-date-fns-adapter";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogConfig } from "@angular/material/dialog";
@@ -13,21 +18,25 @@ import { routes } from "./app.routes";
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideBrowserGlobalErrorListeners(),
     provideServiceWorker("ngsw-worker.js"),
     // Overrides the default options registered by provideServiceWorker
     {
       provide: SwRegistrationOptions,
       useValue: { enabled: !isDevMode(), registrationStrategy: "registerWhenStable:30000" }
     },
+    { provide: LOCALE_ID, useValue: "fr-FR" },
     { provide: MAT_DATE_LOCALE, useValue: fr },
-    // Dialogs never overflow small screens
+    // Dialogs never overflow small screens (Material sets their maximum size as an inline style)
     {
       provide: MAT_DIALOG_DEFAULT_OPTIONS,
-      useValue: Object.assign(new MatDialogConfig(), { maxWidth: "calc(100vw - 2rem)" })
+      useValue: Object.assign(new MatDialogConfig(), {
+        maxWidth: "calc(100vw - 2rem)",
+        maxHeight: "calc(100dvh - 2rem)"
+      })
     },
     provideRouter(routes),
     provideDateFnsAdapter(),
-    provideHttpClient(withInterceptors([authInterceptor])),
-    provideBrowserGlobalErrorListeners()
+    provideHttpClient(withInterceptors([authInterceptor]))
   ]
 };

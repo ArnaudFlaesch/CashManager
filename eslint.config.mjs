@@ -131,7 +131,11 @@ export default defineConfig([
     ],
     rules: {
       "@angular-eslint/template/button-has-type": "error",
-      "@angular-eslint/template/no-duplicate-attributes": "error",
+      // Angular merges a static class or style with its binding
+      "@angular-eslint/template/no-duplicate-attributes": [
+        "error",
+        { allowStylePrecedenceDuplicates: true }
+      ],
       "@angular-eslint/template/no-empty-control-flow": "error",
       "@angular-eslint/template/no-positive-tabindex": "error",
       "@angular-eslint/template/prefer-at-else": "error",
