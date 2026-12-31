@@ -3,7 +3,7 @@ import { TestBed } from "@angular/core/testing";
 import { firstValueFrom } from "rxjs";
 
 import { environment } from "@environments/environment";
-import { Page } from "@shared/page";
+import { Page } from "@shared/pagination/page";
 
 import { AppNotification, NotificationType } from "./app-notification";
 import { NotificationApi } from "./notification-api";

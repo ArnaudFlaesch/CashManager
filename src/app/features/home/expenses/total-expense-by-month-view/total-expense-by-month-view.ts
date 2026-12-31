@@ -13,7 +13,7 @@ import { BaseChartDirective } from "ng2-charts";
 
 import { MonthlyExpenseTotal } from "@features/home/expenses/monthly-expense-total";
 import { Label, NO_LABEL_ID_SELECTED } from "@features/home/labels/label";
-import { getAccentColor, getChartOptions, getNeutralColor } from "@shared/chart-options";
+import { getAccentColor, getChartOptions, getNeutralColor } from "@shared/charts/chart-options";
 
 @Component({
   selector: "cash-manager-total-expense-by-month-view",

@@ -4,7 +4,7 @@ import { startOfYesterday } from "date-fns";
 
 import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { environment } from "@environments/environment";
-import { Page } from "@shared/page";
+import { Page } from "@shared/pagination/page";
 import { getElement, queryElement } from "@testing/dom";
 
 import { AppNotification, NotificationType } from "./app-notification";

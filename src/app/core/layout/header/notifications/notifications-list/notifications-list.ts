@@ -9,7 +9,7 @@ import {
   NotificationToDisplay,
   NotificationType
 } from "@core/layout/header/notifications/app-notification";
-import { DateFormatPipe } from "@shared/date-format-pipe";
+import { DateFormatPipe } from "@shared/dates/date-format-pipe";
 
 @Component({
   selector: "cash-manager-notifications-list",
