@@ -109,6 +109,15 @@ fermer une modale, ...) renvoie une `Promise<boolean>`, construite avec la
 fonction `settleRequest` (**src/app/shared/http/settle-request.ts**, identique
 dans les deux applications).
 
+### Chargement à la demande
+
+La page d'accueil est chargée à la demande (`loadChildren` dans
+**src/app/app.routes.ts**). Ses routes, dans
+**src/app/features/home/home.routes.ts**, fournissent la configuration de
+Chart.js, où seuls les graphiques utilisés sont enregistrés, qui reste ainsi
+hors du bundle initial. Une bibliothèque utilisée par un seul écran est fournie
+par les routes de cet écran plutôt que dans **src/app/app.config.ts**.
+
 ### Imports et tests
 
 Les imports passent de préférence par les alias de **tsconfig.json** (`@core`,
@@ -124,17 +133,21 @@ DOM) sont dans **src/testing**, importées avec l'alias `@testing`.
 
 ## Démarrage
 
-- Installation des dépendances
+Installation des dépendances :
 
-  > npm install
+```bash
+npm install
+```
 
-- Démarrage de l'application
+Démarrage de l'application :
 
-  > npm start
+```bash
+npm start
+```
 
 L'application est ensuite accessible à l'adresse <http://localhost:4200>.
 
-- Démarrage du backend
+### Backend
 
 Il est nécessaire d'exécuter le backend et sa base de données pour que
 l'application fonctionne. Les sources et le README sont accessibles ici :
@@ -204,6 +217,15 @@ Lance le dashboard Cypress pour pouvoir exécuter manuellement les tests
 End-to-End (l'application et le backend doivent être démarrés).
 
 ```bash
+npm run build -- --stats-json
+npm run bundle:analyze
+```
+
+Construit l'application en écrivant la composition du bundle dans
+**dist/CashManager/browser-stats.json**, puis l'affiche dans le navigateur
+(**bundle-stats/index.html**) avec le poids de chaque dépendance.
+
+```bash
 npm run eslint
 ```
 
@@ -250,6 +272,9 @@ les tests End-to-End :
 ```bash
 gh workflow run ci.yml --ref ma-branche
 ```
+
+Le workflow envoie aussi à Codecov la couverture du code, les résultats des
+tests unitaires et la taille du bundle, suivie d'un commit à l'autre.
 
 ### Couverture de code
 
