@@ -4,17 +4,17 @@ import { HttpTestingController, provideHttpClientTesting } from "@angular/common
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { provideDateFnsAdapter } from "@angular/material-date-fns-adapter";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import { MatDialog } from "@angular/material/dialog";
 import { MatInputHarness } from "@angular/material/input/testing";
 import { MatTabGroupHarness } from "@angular/material/tabs/testing";
 import { fr } from "date-fns/locale/fr";
-import { of } from "rxjs";
 import type { MockInstance } from "vitest";
 
 import { ErrorHandlerService } from "@core/error-handler/error-handler-service";
 import { environment } from "@environments/environment";
 import { Label } from "@features/home/labels/label";
 import { ConfirmModal } from "@shared/confirm-modal/confirm-modal";
+import { mockDialogResult } from "@testing/dialog";
 import { getElement } from "@testing/dom";
 
 import { Home } from "./home";
@@ -127,9 +127,7 @@ describe("Home", () => {
 
   /** Clicks on the delete button of the first label, the confirmation modal answers the result. */
   function deleteFirstLabel(modalResult: string | undefined): MockInstance<MatDialog["open"]> {
-    const dialogRef = Object.create(MatDialogRef.prototype) as MatDialogRef<unknown>;
-    vi.spyOn(dialogRef, "afterClosed").mockReturnValue(of(modalResult));
-    const openSpy = vi.spyOn(TestBed.inject(MatDialog), "open").mockReturnValue(dialogRef);
+    const openSpy = mockDialogResult(modalResult);
     getElement(fixture, ".delete-label-button", HTMLButtonElement).click();
     return openSpy;
   }

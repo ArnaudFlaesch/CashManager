@@ -21,7 +21,7 @@ import { MatInput } from "@angular/material/input";
 import { ExpenseFormModel } from "@features/home/expenses/expense-form-model";
 import { InsertExpensePayload } from "@features/home/expenses/insert-expense-payload";
 import { Label } from "@features/home/labels/label";
-import { formatDateWithOffsetToUtc } from "@shared/utc-date";
+import { toUtcWallClock } from "@shared/dates/timezone";
 
 @Component({
   selector: "cash-manager-create-expense",
@@ -84,7 +84,7 @@ export class CreateExpense {
             this.expenseSubmitted.emit({
               amount,
               labelId: label.id,
-              expenseDate: formatDateWithOffsetToUtc(date)
+              expenseDate: toUtcWallClock(date)
             });
           }
           return Promise.resolve(undefined);

@@ -1,5 +1,4 @@
 import { NgOptimizedImage } from "@angular/common";
-import { HttpErrorResponse } from "@angular/common/http";
 import { Component, inject, signal } from "@angular/core";
 import { form, FormField, FormRoot, required } from "@angular/forms/signals";
 import { MatButton, MatIconButton } from "@angular/material/button";
@@ -68,10 +67,7 @@ export class Login {
             await firstValueFrom(this.authService.login(username, password));
             await this.router.navigate(["home"]);
           } catch (error) {
-            this.errorHandlerService.handleLoginError(
-              error as HttpErrorResponse,
-              this.labels.errors.authenticatingUser
-            );
+            this.errorHandlerService.handleLoginError(error, this.labels.errors.authenticatingUser);
           }
           return undefined;
         }

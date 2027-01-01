@@ -2,10 +2,8 @@
 
 declare namespace Cypress {
   interface Chainable {
-    loginAsAdmin(): Chainable<Response>;
-
-    loginAsUser(): Chainable<Response>;
-
+    loginAsAdmin(): Chainable<Response<unknown>>;
+    loginAsUser(): Chainable<Response<unknown>>;
     shouldDisplayErrorMessage(errorMessage: string): Chainable;
   }
 }

@@ -1,6 +1,7 @@
 # Build output
 /dist
 /bundle-stats
+/documentation
 /out-tsc
 /tmp
 

@@ -5,5 +5,6 @@ export interface User {
   username: string;
   email: string;
   accessToken: string;
-  roles: Role[];
+  /** Missing from a user saved in the storage by an older version of the application */
+  roles?: Role[];
 }

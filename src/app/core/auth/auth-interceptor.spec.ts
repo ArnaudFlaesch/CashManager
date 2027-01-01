@@ -38,6 +38,11 @@ describe("authInterceptor", () => {
     expect(sendRequest(`${environment.backendUrl}/expenses`)).toBe("Bearer token");
   });
 
+  it("Should not add the token to a host whose name starts with the backend url", () => {
+    localStorage.setItem("user", JSON.stringify({ accessToken: "token" }));
+    expect(sendRequest(`${environment.backendUrl}.evil.com/api`)).toBeNull();
+  });
+
   it("Should not add the token to authentication requests", () => {
     localStorage.setItem("user", JSON.stringify({ accessToken: "token" }));
     expect(sendRequest(`${environment.backendUrl}/auth/login`)).toBeNull();

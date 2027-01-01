@@ -37,7 +37,7 @@ jobs:
       - name: Use Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.15.1
+          node-version-file: package.json
           cache: "npm"
 
       - name: Install dependencies
@@ -76,7 +76,8 @@ jobs:
         run: |
           tagName=latest
           if [[ "$BRANCH_NAME" != "main" && -n "$(git ls-remote --heads https://github.com/ArnaudFlaesch/Dash-WebServices "refs/heads/$BRANCH_NAME")" ]]; then
-            tagName="$BRANCH_NAME"
+            # Docker tags can't contain slashes
+            tagName="${BRANCH_NAME//\//-}"
           fi
           docker run -d --network="host" -e POSTGRES_PASSWORD=postgres "ghcr.io/arnaudflaesch/dash-webservices:$tagName"
 
@@ -93,7 +94,7 @@ jobs:
         id: generate-e2e-report
         if: always() && steps.e2e-tests.outcome == 'failure'
         run: |
-          mkdir cypress/screenshots || true
+          mkdir -p cypress/screenshots
           npm run report:merge
           npm run report:generate
           npm run report:copyScreenshots
@@ -109,7 +110,7 @@ jobs:
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         if: always() && steps.application-tests.outcome == 'success'
         with:
-          directory: coverage/CashManager
+          files: coverage/CashManager/lcov.info
           token: ${{ secrets.CODECOV_TOKEN }}
 
       - name: Report coverage for Codacy

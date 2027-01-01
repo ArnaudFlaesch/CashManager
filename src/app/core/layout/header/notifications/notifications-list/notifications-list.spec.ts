@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import {
   NotificationToDisplay,
   NotificationType
-} from "@core/layout/header/notifications/notification";
+} from "@core/layout/header/notifications/app-notification";
 import { getElement, queryElement } from "@testing/dom";
 
 import { NotificationsList } from "./notifications-list";

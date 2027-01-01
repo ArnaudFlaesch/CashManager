@@ -16,11 +16,11 @@ export class Notifications {
   public readonly notificationsToDisplay = this.notificationService.notificationsToDisplay;
   public readonly unreadNotificationsForBadge = this.notificationService.unreadNotificationsCount;
 
-  public markNotificationAsRead(notificationId: number): void {
-    void this.notificationService.markAsRead([notificationId]);
+  public async markNotificationAsRead(notificationId: number): Promise<void> {
+    await this.notificationService.markNotificationAsRead(notificationId);
   }
 
-  public markAllNotificationsAsRead(): void {
-    void this.notificationService.markAllAsRead();
+  public async markAllNotificationsAsRead(): Promise<void> {
+    await this.notificationService.markAllNotificationsAsRead();
   }
 }

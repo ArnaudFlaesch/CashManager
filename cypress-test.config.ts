@@ -8,7 +8,7 @@ export default defineConfig({
   e2e: {
     ...baseConfig.e2e,
     retries: {
-      runMode: 3
+      runMode: 2
     },
     defaultCommandTimeout: 8000,
     screenshotOnRunFailure: true,

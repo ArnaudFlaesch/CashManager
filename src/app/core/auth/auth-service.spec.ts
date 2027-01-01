@@ -61,11 +61,11 @@ describe("AuthService", () => {
     expect(service.getAccessToken()).toBe("token");
   });
 
-  it("Should not store a user without token", async () => {
+  it("Should fail and not store a user without token", async () => {
     createService();
     const login = firstValueFrom(service.login("admin", "password"));
     httpTestingController.expectOne(loginUrl).flush({ ...user, accessToken: "" });
-    await login;
+    await expect(login).rejects.toThrow("No access token received");
 
     expect(localStorage.getItem("user")).toBeNull();
     expect(service.isUserAdmin()).toBe(false);

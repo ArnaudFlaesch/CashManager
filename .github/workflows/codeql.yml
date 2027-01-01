@@ -1,7 +1,11 @@
 name: "CodeQL"
 
+# Analyzes the code of main, of the pull requests targeting it and, once a week, of main again
+# (new queries can find issues in code that has not changed)
 on:
   push:
+    branches: ["main"]
+  pull_request:
     branches: ["main"]
   schedule:
     - cron: "0 6 * * 1"

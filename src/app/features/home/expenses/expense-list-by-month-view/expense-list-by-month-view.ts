@@ -17,7 +17,7 @@ import { BaseChartDirective } from "ng2-charts";
 
 import { Expense } from "@features/home/expenses/expense";
 import { Label } from "@features/home/labels/label";
-import { getChartOptions, getSeriesColor } from "@shared/chart-options";
+import { getChartOptions, getSeriesColor } from "@shared/charts/chart-options";
 
 @Component({
   selector: "cash-manager-expense-list-by-month-view",

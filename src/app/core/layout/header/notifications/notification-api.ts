@@ -3,9 +3,9 @@ import { inject, Service } from "@angular/core";
 import { Observable } from "rxjs";
 
 import { environment } from "@environments/environment";
-import { Page } from "@shared/page";
+import { Page } from "@shared/pagination/page";
 
-import { AppNotification } from "./notification";
+import { AppNotification } from "./app-notification";
 
 @Service()
 export class NotificationApi {

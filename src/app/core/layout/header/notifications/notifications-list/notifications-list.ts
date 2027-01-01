@@ -8,8 +8,8 @@ import { MatTooltip } from "@angular/material/tooltip";
 import {
   NotificationToDisplay,
   NotificationType
-} from "@core/layout/header/notifications/notification";
-import { DateFormatPipe } from "@shared/date-format-pipe";
+} from "@core/layout/header/notifications/app-notification";
+import { DateFormatPipe } from "@shared/dates/date-format-pipe";
 
 @Component({
   selector: "cash-manager-notifications-list",
