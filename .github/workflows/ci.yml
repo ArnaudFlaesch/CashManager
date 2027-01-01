@@ -76,7 +76,8 @@ jobs:
         run: |
           tagName=latest
           if [[ "$BRANCH_NAME" != "main" && -n "$(git ls-remote --heads https://github.com/ArnaudFlaesch/Dash-WebServices "refs/heads/$BRANCH_NAME")" ]]; then
-            tagName="$BRANCH_NAME"
+            # Docker tags can't contain slashes
+            tagName="${BRANCH_NAME//\//-}"
           fi
           docker run -d --network="host" -e POSTGRES_PASSWORD=postgres "ghcr.io/arnaudflaesch/dash-webservices:$tagName"
 
