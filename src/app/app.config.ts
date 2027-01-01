@@ -1,8 +1,10 @@
 import { provideHttpClient, withInterceptors } from "@angular/common/http";
 import {
   ApplicationConfig,
+  inject,
   isDevMode,
   LOCALE_ID,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners
 } from "@angular/core";
 import { provideDateFnsAdapter } from "@angular/material-date-fns-adapter";
@@ -13,12 +15,17 @@ import { provideServiceWorker, SwRegistrationOptions } from "@angular/service-wo
 import { fr } from "date-fns/locale/fr";
 
 import { authInterceptor } from "@core/auth/auth-interceptor";
+import { ThemeService } from "@core/theme/theme-service";
 
 import { routes } from "./app.routes";
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // Applies the preferred theme on every page, including the login page
+    provideAppInitializer(() => {
+      inject(ThemeService);
+    }),
     provideServiceWorker("ngsw-worker.js"),
     // Overrides the default options registered by provideServiceWorker
     {

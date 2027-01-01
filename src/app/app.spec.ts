@@ -3,14 +3,9 @@ import { TestBed } from "@angular/core/testing";
 import { App } from "./app";
 
 describe("App", () => {
-  let component: App;
-
-  beforeEach(() => {
+  it("Should render the router outlet", async () => {
     const fixture = TestBed.createComponent(App);
-    component = fixture.componentInstance;
-  });
-
-  it("Should display the title", () => {
-    expect(component).toBeTruthy();
+    await fixture.whenStable();
+    expect((fixture.nativeElement as HTMLElement).querySelector("router-outlet")).not.toBeNull();
   });
 });
